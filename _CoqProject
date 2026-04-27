@@ -1,0 +1,16 @@
+-Q . ""
+FoundationalAsymmetry.v
+AlgorithmicSpecialization.v
+OntologicalOrthogonality.v
+ComputabilityPath.v
+InformationPath.v
+ComplexityPath.v
+ShannonPareto.v
+InferenceTrilemma.v
+RiceQuestion.v
+Convergence.v
+AlgorithmicClosure.v
+AGICorollary.v
+AGI_general.v
+Consistency.v
+All.v

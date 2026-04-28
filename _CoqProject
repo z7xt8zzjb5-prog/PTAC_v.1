@@ -12,5 +12,6 @@ Convergence.v
 AlgorithmicClosure.v
 AGICorollary.v
 AGI_general.v
+FunctorialAsymmetry.v
 Consistency.v
 All.v

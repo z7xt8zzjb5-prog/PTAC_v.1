@@ -2,7 +2,7 @@
 
 **For:** continuation of this work in a fresh conversation context
 **Author of project:** M. M. Schlereth
-**Status:** Volume 1 structurally complete. 15 modules compile cleanly, audit-transparent. ~32 main theorems audited via `Print Assumptions`. AGI corollary formalized in two complementary forms (structural + empirical). Consistency witness file demonstrates joint satisfiability of all 8 axioms in a concrete model.
+**Status:** Volume 1 structurally complete. 16 modules compile cleanly, audit-transparent. ~35 main theorems audited via `Print Assumptions`. AGI corollary formalized in three complementary forms (structural / empirical / functorial). Consistency witness file demonstrates joint satisfiability of all 8 axioms in a concrete model. Three explicit falsification conditions documented in All.v as the philosophical reading of the audit trail.
 **Location:** `/Users/schlerethderag.de/COQ/GTAC/`
 
 ---
@@ -11,7 +11,7 @@
 
 ```bash
 cd /Users/schlerethderag.de/COQ/GTAC
-make                      # rebuilds all 15 modules + audit file in ~3 seconds
+make                      # rebuilds all 16 modules + audit file in ~3 seconds
 ```
 
 For interactive review, open any `.v` file in CoqIDE. For the full audit
@@ -113,6 +113,21 @@ Module 9   AGI_general                    theorems: AGI_general_impossible,
                                              Pareto-μ thesis as named
                                              hypothesis (Level-3, NOT axiom)
 
+Module 10  FunctorialAsymmetry            theorems: algorithmic_inaccessibility,
+                                           AGI_impossible_functorial,
+                                           AGI_requires_no_frame_jumps
+                                           — CATEGORY-THEORETIC bridge:
+                                             ICB II §8 / ICB III Def 4
+                                             functorial asymmetry as the
+                                             structural signature of frame
+                                             transcendence; Newton -> Einstein
+                                             as canonical existence witness;
+                                             frame-jump thesis as named
+                                             hypothesis (Level-3, NOT axiom);
+                                             class-based AGI definition that
+                                             dissolves the strawman attack
+                                             on quantitative coverage
+
            Consistency.v                  parallel concrete instantiation of
                                            every parameter and axiom; proves
                                            joint satisfiability + Implementable
@@ -181,29 +196,40 @@ that come in via `Coq.Reals.Reals`.
 
 ---
 
-## The AGI corollary in two stages
+## The AGI corollary in three stages
 
-Volume 1 packages the AGI impossibility in two complementary forms:
+Volume 1 packages the AGI impossibility in three complementary forms:
 
-**Stage 1 — Structural (`AGI_impossible` in M8).**
+**Stage 1 — Structural-analytic (`AGI_impossible` in M8).**
 No (δ, ε) satisfies discreteness ∧ conservation ∧ implementable ∧
 halting ∧ openness. Pure structural argument; depends on
-`church_turing` only. Rules out: a single autonomous halting algorithm
-that simultaneously claims Openness and Formal Decidability.
+`church_turing_identification` and `algorithmic_epsilon_closure` only.
+Rules out: a single autonomous halting algorithm that simultaneously
+claims Openness and Formal Decidability.
 
-**Stage 2 — Empirical (`AGI_general_impossible` in M9).**
+**Stage 2 — Empirical via heavy-tails (`AGI_general_impossible` in M9).**
 Under the Pareto-μ thesis, no Model satisfies the consolidated AGI
 definition (Schlereth ICB I §2.3, compatible with OpenAI / DeepMind /
 IBM / Legg-Hutter / Goertzel / Anthropic working definitions). The
 thesis is carried as an explicit `Prop` hypothesis, not an axiom.
 Both direct and contrapositive forms are proved.
 
-The contrapositive form, `AGI_general_requires_non_pareto_world`, is
-the rhetorically strongest packaging: for AGI in this sense to be
-possible, the real world would have to be non-Pareto. The empirical
-question — "is the world Pareto?" — is then explicit and defensible
-on the standard heavy-tail-statistics literature, not buried in a Coq
-axiom.
+**Stage 3 — Category-theoretic via functorial asymmetry
+(`AGI_impossible_functorial` in M10).**
+Under the Frame-Jump Thesis, no algorithmic frame is class-based AGI:
+there exists at least one required frame-class in functorial
+asymmetry to every algorithmic frame. The thesis is carried as an
+explicit `Prop` hypothesis, with Newton → Einstein as the canonical
+historical existence witness. The class-based AGI definition
+(coverage of required frame-classes, not coverage of human-relevant
+problems) dissolves the strawman attack on quantitative coverage:
+the demand is categorical accessibility, falsified by a single
+inaccessible class.
+
+The three stages share the same conclusion through three different
+premise sets and three different modalities (analytic / empirical-
+distributional / structural-with-existence-witness). A reviewer
+rejecting one route still has to engage the others.
 
 ---
 
@@ -347,6 +373,37 @@ axiom.
     circularity: the witnesses do not consume the framework's own
     axioms. Open Item #3 (Witness model construction) thereby closed.
 
+21. **Module 10 (FunctorialAsymmetry) added.** Category-theoretic
+    formulation of frame transcendence per ICB II §8 / ICB III Def 4.
+    Minimal Records-based category-theoretic apparatus (Category,
+    Functor) plus the asymmetry-defining proposition. Headline
+    theorem `AGI_impossible_functorial`: under the Frame-Jump Thesis,
+    no algorithmic frame is class-based AGI. The class-based AGI
+    definition (`AGI_class_based`) dissolves the strawman attack on
+    quantitative coverage: AGI requires categorical accessibility of
+    all required frame-classes, falsified by a single inaccessible
+    class. Newton → Einstein as canonical historical existence
+    witness for the Frame-Jump Thesis. The thesis is carried as
+    explicit `Prop` hypothesis, not axiom — same audit-trail
+    discipline as pareto_mu_thesis in M9. `Print Assumptions` over
+    `AGI_impossible_functorial` shows only the two opaque parameters
+    (`algorithmic_frame`, `required_for_human_domain`); no framework
+    axioms consumed.
+
+22. **Three falsification conditions documented in All.v.** Following
+    Popper, the philosophical reading of the audit trail is made
+    explicit at the end of All.v: (F1) mathematics falsification —
+    the imported textbook results (Rice, Chaitin, Shannon-Fano,
+    Kolmogorov, Cantor, Church-Turing) are false or inapplicable to
+    algorithmic systems; (F2) empirical falsification — the world is
+    gaussian, not heavy-tailed, in consequentiality distribution; (F3)
+    existence-witness falsification — a documented case of an
+    algorithmic system that has autonomously transcended its frame.
+    The three conditions are conjunctively falsifying: any one
+    suffices to bring down the theory. This makes the framework
+    scientifically falsifiable in the Popperian sense, with three
+    independent test routes on different epistemic terrain.
+
 ---
 
 ## Open items (in priority order)
@@ -470,8 +527,9 @@ Files in dependency order (matches `_CoqProject`):
 11. `AlgorithmicClosure.v` — Module 7 (ICB IV §7)
 12. `AGICorollary.v` — Module 8 (structural AGI impossibility)
 13. `AGI_general.v` — Module 9 (empirical AGI impossibility)
-14. `Consistency.v` — consistency witness (joint axiom satisfiability + Implementable inhabitation)
-15. `All.v` — audit master
+14. `FunctorialAsymmetry.v` — Module 10 (category-theoretic AGI impossibility)
+15. `Consistency.v` — consistency witness (joint axiom satisfiability + Implementable inhabitation)
+16. `All.v` — audit master + three falsification conditions (philosophical reading)
 
 Plus:
 - `_CoqProject` — declares load path and file order
@@ -483,7 +541,7 @@ Plus:
 ## Build state
 
 - Coq 8.18 on macOS (Darwin 24.6.0)
-- All 15 modules compile in ~3 seconds via `make`
+- All 16 modules compile in ~3 seconds via `make`
 - No errors, no warnings
 - `coq_makefile -f _CoqProject -o Makefile` regenerates the Makefile
   if `_CoqProject` changes

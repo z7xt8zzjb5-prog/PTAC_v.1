@@ -73,6 +73,22 @@ Coq formalization (Volume 1). [DOI to be assigned]
 
 ---
 
+## Acknowledgements
+
+This Coq formalization was developed in collaboration with AI systems, in clearly distinguished roles.
+
+**Concepts, theory, and architecture.** All original conceptual frameworks, theorems, and structural arguments are the sole intellectual responsibility of the author. The Infinite Choice Barrier, the Functorial Asymmetry treatment of frame transcendence, the Schlereth diagonalisation that converts AGI-θ-possibility into a constraint on the world's consequentiality distribution, the four-stage AGI-impossibility architecture, the falsification conditions, and the methodological discipline of constructor obligations and four converging vocabularies of one structural fact are the author's contributions.
+
+**Coq implementation.** The formal Coq encoding was carried out interactively with Anthropic Claude (via Claude Code) as implementation assistant. Theorem statements, definitions, and proof strategies were authored by the human researcher; the assistant translated them into Coq syntax, suggested proof tactics, identified compile-time issues, and drafted commentary blocks following the author's directions and thinking, under the author's editorial control and direction throughout.
+
+**Adversarial review.** Multiple revisions of the formalization were red-teamed against OpenAI GPT and Google Gemini in their roles as critical reviewers. Their feedback identified terminological traps (e.g., the „subexponential" pitfall), name–body mismatches (e.g., the renaming from `no_autonomous_self_diagnosis` to `no_uniform_adequacy_decider`), scope ambiguities (e.g., the `AlgDomain` scope note), and quantifier-discipline gaps (which led to the threshold-diagonalisation module M11). Each reviewer point was evaluated and either incorporated, deferred to Volume 2, or rejected, on the author's judgment.
+
+**Performative evidence.** As noted in Schlereth (2025) ICB III, Appendix C, the structural limitations exhibited by these AI systems during the dialectical and review process themselves provide performative evidence of the Infinite Choice Barrier the formalization aims to make precise.
+
+All final structural decisions, conceptual commitments, and the integrity of the impossibility argument remain the sole responsibility of the author.
+
+---
+
 ## Companion papers
 
 - ICB I — III: prose presentation of the framework

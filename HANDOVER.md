@@ -628,6 +628,17 @@ route still has to engage the others.
    program-code layer becomes load-bearing; in Volume 1 the
    Implementable-guard plus audit trail carries the argument.
 
+6. **Author's commentary pass.** All commentary blocks in the Coq
+   modules were drafted by the AI implementation assistant following
+   the author's directions and thinking, under editorial control and
+   direction. A separate pass through every commentary block — to
+   confirm that the author's voice and intended emphasis are present
+   throughout, and to correct any places where the drafted text
+   diverges from the author's intent — is reserved for the
+   pre-publication phase. The structural content (definitions,
+   theorems, proofs, audit trail) is final; the commentary is
+   editorially open until the author's voice-pass is complete.
+
 ### Out of scope for the formal artifact
 
 5. **Empirical Pareto-μ thesis defense.** Lives in ICB I-III prose +

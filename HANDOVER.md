@@ -100,7 +100,7 @@ Module 7   AlgorithmicClosure             theorems: algorithmic_closure,
 
 Module 8   AGICorollary                   theorems: algorithmic_sacrifices_openness,
                                            AGI_impossible (headline),
-                                           no_autonomous_self_diagnosis,
+                                           no_uniform_adequacy_decider,
                                            algorithmic_has_failure_regime
                                            — STRUCTURAL impossibility:
                                              δ=0 ∧ ε=0 cannot coexist for
@@ -456,6 +456,22 @@ rejecting one route still has to engage the others.
     abstractions, not counterexamples. The framework's intended
     object is the unbracketed real-world situation an autonomous
     system would actually face.
+
+28. **Theorem rename: no_autonomous_self_diagnosis →
+    no_uniform_adequacy_decider (post-review fix).** External
+    reviewer pointed out a name-body mismatch: the theorem name
+    promised an introspective self-diagnosis result, while the body
+    proves uniform Rice-undecidability over arbitrary `Data ->
+    Answer` functions. The fully explicit self-diagnosis result
+    requires a program-code layer (Open Item #5) that V1 does not
+    contain. Repair: the theorem is renamed to reflect what its body
+    actually proves; the self-diagnosis reading is preserved as the
+    intended philosophical interpretation, with an honest-scope
+    comment that points to the V2 program-code formalisation. Body,
+    proof, and audit trail are unchanged. Same audit-discipline
+    move as the earlier renaming of `three_unities_at_algorithmic_
+    form` to `algorithmic_form_unit_identities`: name aligned with
+    body, intended stronger reading deferred and named as such.
 
 ---
 

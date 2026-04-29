@@ -216,7 +216,7 @@ Print Assumptions random_generator_not_complementary.
 (* AGICorollary (Module 8) *)
 Print Assumptions algorithmic_sacrifices_openness.
 Print Assumptions AGI_impossible.
-Print Assumptions no_autonomous_self_diagnosis.
+Print Assumptions no_uniform_adequacy_decider.
 Print Assumptions algorithmic_has_failure_regime.
 
 (* AGI_general (Module 9 — Schlereth synthesis + Level-3 empirical bridge) *)

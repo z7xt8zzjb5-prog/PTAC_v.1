@@ -561,6 +561,30 @@ route still has to engage the others.
     threshold). Full measure-theoretic apparatus deliberately not
     introduced; would belong to V2 / CSI_Architecture.
 
+31. **Terminology and contrapositive emphasis (post-review fix).**
+    External reviewer flagged a terminological trap: the phrase
+    "subexponential" in our commentary, which in probability theory
+    denotes a HEAVY-TAIL class (class S in the Embrechts-Goldie-
+    Veraverbeke sense — Pareto, log-normal, Weibull with shape below
+    1) — the OPPOSITE of what the anti-AGI world requires. Repair:
+    every occurrence of "subexponential" replaced by "light-tailed",
+    "exponentially bounded", or the geometric phrasing "uniformly
+    bounded away from the Pareto boundary alpha = 1". A terminological
+    note added to M11 and to F2 in All.v explains the deliberate
+    avoidance. The F2 falsification condition itself was reformulated:
+    instead of "the world is gaussian", the precise locus is "the
+    AGI-relevant consequential domains are uniformly light-tailed";
+    a reviewer pointing to gaussian regimes elsewhere in the world
+    does not falsify F2. Plus a CONTRAPOSITIVE / DIAGONAL READING
+    block was added to M11 making the diagonalisation move explicit:
+    GTAC does not dogmatically claim AGI is impossible no matter
+    what; it claims that for AGI to be possible, the AGI-relevant
+    domains would have to take a very specific structural form
+    (light-tailed, uniformly bounded away from alpha = 1), and the
+    empirical claim is that the real world's AGI-relevant domains
+    do not have this form. The argument turns from proclamation
+    into diagnostic test.
+
 ---
 
 ## Open items (in priority order)

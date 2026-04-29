@@ -53,14 +53,27 @@
 (* which the failure regime carries at most (1 - theta) of human-     *)
 (* relevant consequential weight. For theta = 0.5 this requires the   *)
 (* failure regime to carry at most half of human-relevant              *)
-(* consequentiality — a strictly subexponential or near-Gaussian       *)
-(* distribution. The heavy-tail statistics of the real world           *)
-(* (Mandelbrot, Taleb, Resnick) decisively reject this. Whoever        *)
-(* asserts AGI-theta-possibility for theta >= 1/2 is therefore         *)
-(* implicitly asserting that the world is non-heavy-tail in the       *)
-(* relevant domains, against the documented statistical record of    *)
-(* economic, scientific, social and existential outcome distributions. *)
-(* That is the burden the AGI-thesis must carry.                       *)
+(* consequentiality — a light-tailed, exponentially-bounded,           *)
+(* Gaussian-like distribution, with human-relevant alpha-values        *)
+(* uniformly bounded away from the Pareto boundary alpha = 1. The      *)
+(* heavy-tail statistics of the real world (Mandelbrot, Taleb,         *)
+(* Resnick) decisively reject this. Whoever asserts AGI-theta-         *)
+(* possibility for theta >= 1/2 is therefore implicitly asserting     *)
+(* that the AGI-relevant consequential domains of the world are        *)
+(* uniformly light-tailed, against the documented statistical record  *)
+(* of economic, scientific, social and existential outcome             *)
+(* distributions. That is the burden the AGI-thesis must carry.        *)
+(*                                                                     *)
+(* TERMINOLOGICAL NOTE. We deliberately avoid the phrase                *)
+(* subexponential distribution because in probability theory that      *)
+(* term denotes a HEAVY-TAIL class (class S in the Embrechts-Goldie-   *)
+(* Veraverbeke sense, including Pareto, log-normal, Weibull with shape *)
+(* below 1). The anti-AGI world is the OPPOSITE: light-tailed,         *)
+(* exponentially bounded, with consequentiality concentrated rather   *)
+(* than spread across extremes. The geometric phrasing — uniformly    *)
+(* bounded away from alpha = 1 — is the most precise: AGI-possible    *)
+(* worlds are those in which human-relevant alpha-values do not        *)
+(* approach the Pareto singularity arbitrarily closely.                *)
 (* ================================================================== *)
 
 Require Import FoundationalAsymmetry.
@@ -230,15 +243,16 @@ Qed.
    possible. Answer: a world in which the failure regime carries at
    most (1 - theta) of human-relevant consequential weight. For
    theta >= 1/2, this means the failure regime carries at most half —
-   a strictly subexponential or near-Gaussian consequentiality
-   distribution.
+   a light-tailed, exponentially-bounded consequentiality
+   distribution, with human-relevant alpha-values uniformly bounded
+   away from the Pareto boundary alpha = 1.
 
    Whoever asserts AGI-theta possibility for theta >= 1/2 thereby
-   implicitly asserts that the world's consequentiality distribution
-   is not heavy-tail. The empirical question — "is the world heavy-
-   tail in human-relevant domains?" — is then made explicit and
-   defensible on standard heavy-tail-statistics grounds, not buried
-   in a Coq axiom. *)
+   implicitly asserts that the AGI-relevant consequential domains
+   are uniformly light-tailed. The empirical question — are the
+   AGI-relevant domains uniformly bounded away from alpha = 1? — is
+   then made explicit and defensible on standard heavy-tail-statistics
+   grounds, not buried in a Coq axiom. *)
 Theorem AGI_majority_requires_non_dominance :
   forall (omega : Model) (theta : R),
     theta >= / 2 ->
@@ -249,6 +263,49 @@ Proof.
   exact (AGI_majority_impossible_under_pareto_dominance
            Hdom omega theta Htheta HAGI).
 Qed.
+
+(* ------------------------------------------------------------------ *)
+(* Diagonal reading: what would an AGI-possible world look like?       *)
+(* ------------------------------------------------------------------ *)
+
+(* The theorem can be read not only as                                  *)
+(*                                                                     *)
+(*   Pareto-dominance => no AGI at theta >= 1/2,                       *)
+(*                                                                     *)
+(* but as the diagnostic question                                       *)
+(*                                                                     *)
+(*   What would the world have to be like for AGI-theta to be possible?*)
+(*                                                                     *)
+(* Answer: the human-relevant consequential domains would have to be   *)
+(* non-Pareto in the precise sense that the diagonal construction      *)
+(* fails. There would have to exist some finite capacity C such that  *)
+(* no human-relevant alpha lies in the failure interval (1, 1 + 1/C). *)
+(* Equivalently: human-relevant alpha-values would have to be          *)
+(* uniformly bounded away from the boundary alpha = 1, by some        *)
+(* positive eta > 0. With H_required alpha = 1/(alpha - 1), bounded   *)
+(* away by eta gives H_required <= 1/eta uniformly, so a system with  *)
+(* capacity C >= 1/eta could in principle cover the class.             *)
+(*                                                                     *)
+(* The Pareto-mu existence thesis (M9) and its dominance form (this   *)
+(* module) say exactly that this anti-diagonal condition fails: for   *)
+(* every finite C, there exists at least one human-relevant alpha_C   *)
+(* in (1, 1 + 1/C), and the dominance form asserts further that such  *)
+(* alpha_C carry the consequential majority.                           *)
+(*                                                                     *)
+(* The diagonalisation move is structurally close to the classical     *)
+(* diagonal arguments of Cantor, Goedel, Turing, and Rice. It does    *)
+(* not require a measure-theoretic count of failure-regime mass; it   *)
+(* only requires the per-system existence of a failure-regime alpha   *)
+(* (M9 form) or its weighted dominance (this module's form). The       *)
+(* rhetorical strength is that the burden shifts: GTAC does not       *)
+(* dogmatically claim AGI is impossible no matter what; it claims     *)
+(* that for AGI to be possible, the world's AGI-relevant domains      *)
+(* would have to take a very specific structural form — light-tailed, *)
+(* exponentially concentrated, uniformly bounded away from the        *)
+(* Pareto boundary. The empirical claim of GTAC is that the real-     *)
+(* world AGI-relevant domains do not have this form.                   *)
+(*                                                                     *)
+(* This turns the argument from proclamation into diagnostic test.    *)
 
 (* ------------------------------------------------------------------ *)
 (* Reading                                                              *)

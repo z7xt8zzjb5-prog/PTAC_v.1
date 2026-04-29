@@ -30,14 +30,13 @@
 (* with Kolmogorov-richness has been split into (a) M1's existence   *)
 (* claim and (b) a pure pigeonhole side condition. The framework's   *)
 (* substantive complexity-side commitment is now exactly Kolmogorov's*)
-(* pigeonhole, isolated and named honestly. The earlier bridge claim *)
-(* "missing aspects have unbounded complexity" was the most          *)
-(* contestable piece and has been removed; the impossibility         *)
-(* argument does not need it. Missing aspects exist (M1); high-      *)
-(* complexity aspects exist (Kolmogorov); the system cannot decide   *)
-(* its own complexity boundary (Chaitin). The conjunction of these   *)
-(* three is the complexity-path content of the foundational           *)
-(* asymmetry. *)
+(* pigeonhole, isolated and named. The earlier bridge claim that     *)
+(* missing aspects have unbounded complexity has been removed; the   *)
+(* impossibility argument does not need it. Missing aspects exist    *)
+(* (M1); high-complexity aspects exist (Kolmogorov); the system      *)
+(* cannot decide its own complexity boundary (Chaitin). The           *)
+(* conjunction of these three is the complexity-path content of the   *)
+(* foundational asymmetry. *)
 (* ================================================================== *)
 
 Require Import FoundationalAsymmetry.
@@ -193,9 +192,9 @@ Axiom chaitin_self_blindness :
 (*       "K > capacity" (chaitin_self_blindness).                    *)
 (*                                                                     *)
 (* The earlier draft of this module asserted the stronger conjunction*)
-(* "missing aspects HAVE high complexity" via a single hybrid axiom. *)
-(* That bridge has been dropped; the framework's claim here is the  *)
-(* honestly weaker conjunction of three structurally separate facts.*)
+(* that missing aspects have high complexity via a single hybrid     *)
+(* axiom. That bridge has been dropped; the framework's claim here  *)
+(* is the weaker conjunction of three structurally separate facts.   *)
 Theorem complexity_path_main :
   forall (omega : Model),
     (exists (a : Aspect),

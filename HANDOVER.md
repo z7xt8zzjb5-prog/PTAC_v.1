@@ -453,8 +453,8 @@ route still has to engage the others.
 23. **Quantifier-order correction in Frame-Jump Thesis (M10).** The
     `frame_jump_thesis` was changed from ∃∀ (there exists a single
     F_target asymmetric to all F_alg) to ∀∃ (for every F_alg there
-    exists a relevant F_target asymmetric to it). Logically weaker,
-    epistemically more honest, sufficient for AGI-impossibility. The
+    exists a relevant F_target asymmetric to it). Logically weaker
+    but sufficient for AGI-impossibility. The
     historical witnesses (Newton -> Einstein -> Quantum) supply
     exactly the ∀∃-form: not the same target for every frame, but
     for each frame some target.
@@ -512,8 +512,8 @@ route still has to engage the others.
     requires a program-code layer (Open Item #5) that V1 does not
     contain. Repair: the theorem is renamed to reflect what its body
     actually proves; the self-diagnosis reading is preserved as the
-    intended philosophical interpretation, with an honest-scope
-    comment that points to the V2 program-code formalisation. Body,
+    intended philosophical interpretation, with a scope comment that
+    points to the V2 program-code formalisation. Body,
     proof, and audit trail are unchanged. Same audit-discipline
     move as the earlier renaming of `three_unities_at_algorithmic_
     form` to `algorithmic_form_unit_identities`: name aligned with
@@ -652,12 +652,12 @@ route still has to engage the others.
 
 - **Max M. Schlereth** — researcher, ICB/CSI theory author
 - Visual/geometric thinker, prefers concrete geometric pictures
-- Critical, rejects sycophancy — wants honest pushback when warranted
+- Critical, rejects sycophancy — wants direct pushback when warranted
 - Working in German often, but explicitly requested **English for new
   content** in the Coq files; translation pass complete
 - Wants clear plain-language explanations alongside the math
 - Uses other AIs as critics in parallel — pushbacks come back; respond
-  honestly
+  substantively, not defensively
 - Has a measured politeness preference — neither cold nor effusive
 - Currently using Coq 8.18 on macOS; CoqIDE for interactive review
 
@@ -691,7 +691,7 @@ route still has to engage the others.
   proposition, but these are not Turing-realisable. The Implementable
   predicate filters Coq functions down to the algorithmic class so
   that the imported theorems read correctly. It is not a defensive
-  workaround for a Coq quirk; it is honest bookkeeping about which
+  workaround for a Coq quirk; it is precise bookkeeping about which
   function class the imported theorems are about. Our Coq decider-
   form theorems (frame_adequacy_undecidable, chaitin_self_blindness)
   follow as the weaker decider-consequences of Rice's and Chaitin's

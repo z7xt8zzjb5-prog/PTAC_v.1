@@ -47,7 +47,7 @@ The empirical bridge to real-world AGI definitions (OpenAI, DeepMind, IBM, Legg-
 - **Eight named axioms**, every one classified by epistemic status (definitional, imported textbook, framework operationalisation, trivial side condition).
 - **Constructor-obligation discipline** (Spencer-Brown): the substantive ontological commitments live in the type system, not in axioms. Pseudo-models that collapse the model/modeled distinction are syntactically not constructible.
 - **Audit trail integral**, not paratextual: every axiom and parameter carries an in-source `(* AXIOM CLASS: ... *)` or `(* PARAMETER CLASS: ... *)` header.
-- **Implementable-guarded** Rice, Chaitin, and Church-Turing imports — honest bookkeeping about the algorithmic-vs-classical-mathematical-functions distinction in Coq.
+- **Implementable-guarded** Rice, Chaitin, and Church-Turing imports — precise bookkeeping about the algorithmic-vs-classical-mathematical-functions distinction in Coq.
 - **Consistency witness** ([`Consistency.v`](Consistency.v)) demonstrates joint axiom satisfiability and Implementable inhabitation in a concrete model. Closes the "vacuously trivial" objection on negative theorems.
 
 See [`HANDOVER.md`](HANDOVER.md) for the full architecture, axiom inventory, and fix history.

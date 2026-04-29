@@ -108,10 +108,20 @@ Module 8   AGICorollary                   theorems: algorithmic_sacrifices_openn
 
 Module 9   AGI_general                    theorems: AGI_general_impossible,
                                            AGI_general_requires_non_pareto_world
-                                           — EMPIRICAL bridge: Schlereth
-                                             ICB I §2.3 synthesis definition,
-                                             Pareto-μ thesis as named
-                                             hypothesis (Level-3, NOT axiom)
+                                           — CAPACITY-level claim: no
+                                             finite-capacity Model (algorithmic
+                                             or otherwise) satisfies universal
+                                             human-relevant coverage under
+                                             the Pareto-μ thesis. Pareto-μ
+                                             carried as named hypothesis
+                                             (Level-3, NOT axiom). The strict
+                                             algorithmic specification
+                                             (implementable, halting, ε=0)
+                                             is NOT formalised here; it
+                                             lives in M8. M9 strengthens
+                                             along a different axis: every
+                                             finite-capacity Model, not just
+                                             the algorithmic ones.
 
 Module 10  FunctorialAsymmetry            theorems: algorithmic_inaccessibility,
                                            AGI_impossible_functorial,
@@ -207,12 +217,16 @@ halting ∧ openness. Pure structural argument; depends on
 Rules out: a single autonomous halting algorithm that simultaneously
 claims Openness and Formal Decidability.
 
-**Stage 2 — Empirical via heavy-tails (`AGI_general_impossible` in M9).**
-Under the Pareto-μ thesis, no Model satisfies the consolidated AGI
-definition (Schlereth ICB I §2.3, compatible with OpenAI / DeepMind /
-IBM / Legg-Hutter / Goertzel / Anthropic working definitions). The
-thesis is carried as an explicit `Prop` hypothesis, not an axiom.
-Both direct and contrapositive forms are proved.
+**Stage 2 — Capacity-level via heavy-tails (`AGI_general_impossible`
+in M9).** Under the Pareto-μ thesis, no finite-capacity Model — and
+this means *any* Model in the M1 sense, not only the algorithmic
+ones — can satisfy the consolidated AGI definition (Schlereth ICB I
+§2.3, compatible with OpenAI / DeepMind / IBM / Legg-Hutter /
+Goertzel / Anthropic working definitions). The thesis is carried as
+an explicit `Prop` hypothesis, not an axiom. Both direct and
+contrapositive forms are proved. M9 abstracts from the strict
+algorithmic specification (implementable, halting, ε=0) which lives
+in M8, and proves the broader capacity-level claim instead.
 
 **Stage 3 — Category-theoretic via functorial asymmetry
 (`AGI_impossible_functorial` in M10).**
@@ -472,6 +486,26 @@ rejecting one route still has to engage the others.
     move as the earlier renaming of `three_unities_at_algorithmic_
     form` to `algorithmic_form_unit_identities`: name aligned with
     body, intended stronger reading deferred and named as such.
+
+29. **M9 commentary repaired (post-review fix).** External reviewer
+    flagged a similar name-body mismatch in the header commentary of
+    `AGI_general.v`: the comment claimed that the four AGI criteria
+    "algorithmic + autonomous + comprehensive + competent" were
+    encoded in `omega : Model`, but the `Model` record contains only
+    `modeled`, `contains`, and `has_outside`. The strict algorithmic
+    specifications (implementable, halting, epsilon = 0, no oracle
+    access) live in M8 via `ImplementableSystem`, not in M9. Repair:
+    the header commentary is reframed to acknowledge that M9 proves
+    a broader capacity-level claim — no finite-capacity Model,
+    algorithmic or otherwise, can satisfy universal human-relevant
+    coverage under Pareto-mu. The strict algorithmic-AGI claim is
+    explicitly attributed to M8. M9's particular contribution is the
+    capacity-level statement: it strengthens the framework along a
+    different axis than M8 (every finite-capacity Model, not just the
+    algorithmic ones), and it is the route through which the
+    empirical Pareto-mu thesis enters the framework most directly.
+    Definition `AGI_general`, theorem `AGI_general_impossible`,
+    proof, and audit trail are unchanged.
 
 ---
 

@@ -160,6 +160,7 @@ Require Import AlgorithmicClosure.
 Require Import AGICorollary.
 Require Import AGI_general.
 Require Import FunctorialAsymmetry.
+Require Import ConsequentialThreshold.
 Require Import Consistency.
 
 (* ------------------------------------------------------------------ *)
@@ -227,6 +228,11 @@ Print Assumptions AGI_general_requires_non_pareto_world.
 Print Assumptions algorithmic_inaccessibility.
 Print Assumptions AGI_impossible_functorial.
 Print Assumptions AGI_requires_no_frame_jumps.
+
+(* ConsequentialThreshold (Module 11 — threshold-AGI diagonalisation) *)
+Print Assumptions AGI_threshold_requires_distribution.
+Print Assumptions AGI_majority_impossible_under_pareto_dominance.
+Print Assumptions AGI_majority_requires_non_dominance.
 
 (* Convergence (Module 6) *)
 Print Assumptions algorithmic_is_deformation.

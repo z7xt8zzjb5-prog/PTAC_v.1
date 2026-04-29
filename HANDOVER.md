@@ -2,7 +2,7 @@
 
 **For:** continuation of this work in a fresh conversation context
 **Author of project:** M. M. Schlereth
-**Status:** Volume 1 structurally complete. 16 modules compile cleanly, audit-transparent. ~35 main theorems audited via `Print Assumptions`. AGI corollary formalized in three complementary forms (structural / empirical / functorial). Consistency witness file demonstrates joint satisfiability of all 8 axioms in a concrete model. Three explicit falsification conditions documented in All.v as the philosophical reading of the audit trail.
+**Status:** Volume 1 structurally complete. 17 modules compile cleanly, audit-transparent. ~38 main theorems audited via `Print Assumptions`. AGI corollary formalized in four complementary forms: structural-analytic (M8), capacity-level under existence-Pareto (M9), category-theoretic functorial (M10), and threshold-diagonalisation under Pareto-dominance (M11). Consistency witness file demonstrates joint satisfiability of all axioms in a concrete model. Three explicit falsification conditions documented in All.v as the philosophical reading of the audit trail.
 **Location:** `/Users/schlerethderag.de/COQ/GTAC/`
 
 ---
@@ -11,7 +11,7 @@
 
 ```bash
 cd /Users/schlerethderag.de/COQ/GTAC
-make                      # rebuilds all 16 modules + audit file in ~3 seconds
+make                      # rebuilds all 17 modules + audit file in ~3 seconds
 ```
 
 For interactive review, open any `.v` file in CoqIDE. For the full audit
@@ -138,6 +138,25 @@ Module 10  FunctorialAsymmetry            theorems: algorithmic_inaccessibility,
                                              dissolves the strawman attack
                                              on quantitative coverage
 
+Module 11  ConsequentialThreshold         theorems: AGI_threshold_requires_
+                                           distribution,
+                                           AGI_majority_impossible_under_pareto_
+                                           dominance,
+                                           AGI_majority_requires_non_dominance
+                                           — THRESHOLD-DIAGONALISATION:
+                                             AGI-theta possibility translates
+                                             to a constraint on the world's
+                                             consequentiality distribution
+                                             (failure regime <= 1 - theta).
+                                             Under the Pareto-dominance
+                                             thesis (ICB II §9.2/9.3, named
+                                             hypothesis), no Model achieves
+                                             AGI at threshold theta >= 1/2.
+                                             One opaque parameter
+                                             (consequential_share) plus one
+                                             operational axiom (failure_solved_
+                                             partition); no Lebesgue measure.
+
            Consistency.v                  parallel concrete instantiation of
                                            every parameter and axiom; proves
                                            joint satisfiability + Implementable
@@ -206,9 +225,9 @@ that come in via `Coq.Reals.Reals`.
 
 ---
 
-## The AGI corollary in three stages
+## The AGI corollary in four stages
 
-Volume 1 packages the AGI impossibility in three complementary forms:
+Volume 1 packages the AGI impossibility in four complementary forms:
 
 **Stage 1 — Structural-analytic (`AGI_impossible` in M8).**
 No (δ, ε) satisfies discreteness ∧ conservation ∧ implementable ∧
@@ -240,10 +259,23 @@ problems) dissolves the strawman attack on quantitative coverage:
 the demand is categorical accessibility, falsified by a single
 inaccessible class.
 
-The three stages share the same conclusion through three different
-premise sets and three different modalities (analytic / empirical-
-distributional / structural-with-existence-witness). A reviewer
-rejecting one route still has to engage the others.
+**Stage 4 — Threshold-diagonalisation under Pareto-dominance
+(`AGI_majority_impossible_under_pareto_dominance` in M11).**
+Under the Pareto-dominance thesis (the failure regime carries more
+than half of human-relevant consequential weight at every realistic
+capacity), no Model achieves AGI at any threshold θ ≥ 1/2. The proof
+is a diagonalisation: AGI-θ-possibility translates directly into a
+constraint on the world's consequentiality distribution (the failure
+regime must carry at most 1 − θ of human-relevant consequential
+weight). The dominance thesis empirically rejects this constraint
+for θ ≥ 1/2. One opaque parameter (`consequential_share`) plus one
+operational axiom (`failure_solved_partition`); no full
+measure-theoretic apparatus. Contrapositive form: AGI at threshold
+θ ≥ 1/2 requires a non-heavy-tail world.
+
+The four stages share the same conclusion through four different
+premise sets and four different modalities. A reviewer rejecting one
+route still has to engage the others.
 
 ---
 
@@ -507,6 +539,28 @@ rejecting one route still has to engage the others.
     Definition `AGI_general`, theorem `AGI_general_impossible`,
     proof, and audit trail are unchanged.
 
+30. **Module 11 (ConsequentialThreshold) added (post-review fix).**
+    External reviewer flagged a quantifier-discipline issue in the
+    M9 commentary: the existence-form `pareto_mu_thesis` is
+    sufficient against universal coverage but does not by itself
+    defeat aggregate or majority readings of AGI. A single failure-
+    regime alpha proves "not all" but not "less than half".
+    Repair via the Schlereth-diagonalisation: AGI-θ possibility is
+    converted into a constraint on the world's consequentiality
+    distribution. M11 introduces one opaque parameter
+    (`consequential_share`) and one operational axiom
+    (`failure_solved_partition`) to support the diagonalisation
+    theorem `AGI_threshold_requires_distribution` (AGI-θ implies
+    failure regime carries at most 1−θ of human-relevant
+    consequential weight). The dominance-form
+    `pareto_dominance_thesis` (ICB II §9.2/9.3 as named hypothesis,
+    not axiom) defeats AGI-θ for θ ≥ 1/2. Contrapositive form:
+    AGI at threshold θ ≥ 1/2 requires a non-heavy-tail world.
+    M9 commentary updated to reference M11 for the threshold reading;
+    the two modules cover complementary readings (universal vs.
+    threshold). Full measure-theoretic apparatus deliberately not
+    introduced; would belong to V2 / CSI_Architecture.
+
 ---
 
 ## Open items (in priority order)
@@ -644,10 +698,11 @@ Files in dependency order (matches `_CoqProject`):
 10. `Convergence.v` — Module 6
 11. `AlgorithmicClosure.v` — Module 7 (ICB IV §7)
 12. `AGICorollary.v` — Module 8 (structural AGI impossibility)
-13. `AGI_general.v` — Module 9 (empirical AGI impossibility)
+13. `AGI_general.v` — Module 9 (capacity-level AGI impossibility, universal coverage)
 14. `FunctorialAsymmetry.v` — Module 10 (category-theoretic AGI impossibility)
-15. `Consistency.v` — consistency witness (joint axiom satisfiability + Implementable inhabitation)
-16. `All.v` — audit master + three falsification conditions (philosophical reading)
+15. `ConsequentialThreshold.v` — Module 11 (threshold-diagonalisation under Pareto-dominance)
+16. `Consistency.v` — consistency witness (joint axiom satisfiability + Implementable inhabitation)
+17. `All.v` — audit master + three falsification conditions (philosophical reading)
 
 Plus:
 - `_CoqProject` — declares load path and file order
@@ -659,7 +714,7 @@ Plus:
 ## Build state
 
 - Coq 8.18 on macOS (Darwin 24.6.0)
-- All 16 modules compile in ~3 seconds via `make`
+- All 17 modules compile in ~3 seconds via `make`
 - No errors, no warnings
 - `coq_makefile -f _CoqProject -o Makefile` regenerates the Makefile
   if `_CoqProject` changes

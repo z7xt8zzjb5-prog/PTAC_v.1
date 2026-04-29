@@ -404,6 +404,59 @@ rejecting one route still has to engage the others.
     scientifically falsifiable in the Popperian sense, with three
     independent test routes on different epistemic terrain.
 
+23. **Quantifier-order correction in Frame-Jump Thesis (M10).** The
+    `frame_jump_thesis` was changed from ∃∀ (there exists a single
+    F_target asymmetric to all F_alg) to ∀∃ (for every F_alg there
+    exists a relevant F_target asymmetric to it). Logically weaker,
+    epistemically more honest, sufficient for AGI-impossibility. The
+    historical witnesses (Newton -> Einstein -> Quantum) supply
+    exactly the ∀∃-form: not the same target for every frame, but
+    for each frame some target.
+
+24. **Frame-relational alpha and statistics-information identity
+    documented in M4 (InformationPath).** Extended commentary makes
+    explicit that alpha(F,D) is a function of frame and data, not a
+    property of the world. The inequality alpha <= 1 is the formal
+    identity of frame-inadequacy; heavy tails are its statistical
+    signature, not an additional empirical assumption. Plus: Taleb's
+    data-volume scaling N ~ 1/epsilon^(alpha/(alpha-1)) and Shannon's
+    entropy H = 1/(alpha-1) are the same quantity in two vocabularies
+    (observation count vs. bit budget). Identity, not analogy.
+
+25. **Two-stage architecture documented as header block in All.v.**
+    Stage 1 (analytic, four converging vocabularies) and Stage 2
+    (empirical, named hypotheses with historical witnesses) made
+    explicit at the top of All.v. Reviewer rejecting one stage still
+    has to engage the other; the two stages are independent
+    argumentative routes to the same conclusion.
+
+26. **Two-route-inside-Stage-1 documented as separate block in All.v
+    (post-review fix).** Following an external reviewer pointing out
+    that Stage 1 itself decomposes into two structurally distinct
+    closure mechanisms — Route A (open-world asymmetry, M2) and
+    Route B (reflexive formal closure, M3 and M5) — the two routes
+    are now exposed explicitly. Route A breaks closure from outside
+    (world exceeds frame), Route B breaks closure from inside (self-
+    reference exceeds system). Independence ensures that no system
+    relevant for AGI escapes both routes: if a system is in the
+    real world it falls under Route A, if it is sufficiently
+    expressive for self-reference it falls under Route B, and AGI
+    candidates are by construction both.
+
+27. **Scope note added to M2 (post-review fix).** External reviewer
+    flagged that the name `AlgDomain` invites a misreading as
+    "arbitrary computational task". The constructor obligation
+    `alg_asymmetry` is then read as too strong (chess as alleged
+    counterexample). Repair: an explicit SCOPE NOTE in
+    AlgorithmicSpecialization.v clarifies that AlgDomain denotes
+    real-world embedded consequential domains, not closed task
+    specifications. Closed tasks (pure chess as rule system,
+    benchmark classification, database lookup) are obtained by
+    bracketing away the open real-world embedding — they are
+    abstractions, not counterexamples. The framework's intended
+    object is the unbracketed real-world situation an autonomous
+    system would actually face.
+
 ---
 
 ## Open items (in priority order)
@@ -431,6 +484,21 @@ rejecting one route still has to engage the others.
    instantiation of the framework itself. Strictly more rigorous, but
    the current parallel demonstration carries the same epistemic
    value. Deferred to V2 / publish-time.
+
+5. **Explicit program-code layer for Route B (reflexive formal
+   closure).** Currently Rice (M3) and Chaitin (M5) are stated over
+   Coq function spaces with the Implementable predicate as guard.
+   This carries the self-reference content correctly via the imported
+   theorems but does not make the encoding of frame-as-program
+   syntactically explicit. A reviewer-friendlier form would introduce
+   a separate `Program` type plus a `denotes : Program -> Data ->
+   Answer` interpretation function and a `code_of_frame : Frame ->
+   Program` encoding, then state Rice over program codes directly.
+   This would make "strong enough to make statements about itself"
+   visible at the source level. Deferred to V2 / CSI_Architecture
+   because Volume 2 introduces compositional architectures where the
+   program-code layer becomes load-bearing; in Volume 1 the
+   Implementable-guard plus audit trail carries the argument.
 
 ### Out of scope for the formal artifact
 

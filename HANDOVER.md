@@ -3,6 +3,8 @@
 **For:** continuation of this work in a fresh conversation context
 **Author of project:** M. M. Schlereth
 **Status:** Volume 1 structurally complete. 17 modules compile cleanly, audit-transparent. ~38 main theorems audited via `Print Assumptions`. AGI corollary formalized in four complementary forms: structural-analytic (M8), capacity-level under existence-Pareto (M9), category-theoretic functorial (M10), and threshold-diagonalisation under Pareto-dominance (M11). Consistency witness file demonstrates joint satisfiability of all axioms in a concrete model. Three explicit falsification conditions documented in All.v as the philosophical reading of the audit trail.
+
+> ⚠️ **CRITICAL OPEN POINT — M10 vacuously valid (must be repaired before public release).** External reviewer identified, and direct Coq experiment confirmed, that the Functor record in `FunctorialAsymmetry.v` lacks the functoriality axioms (identity preservation, composition preservation), and in particular admits a constant-Functor construction `const_functor (C D : Category) (d : obj D) : Functor C D := mkFunctor C D (fun _ => d) (fun _ _ _ => id_morph D d)`. Consequence: `exists H : Functor F1 F2, True` is trivially true for every pair of categories with non-empty codomain, so `FunctorialAsymmetry F1 F2` is *never* satisfied, `frame_jump_thesis` is unsatisfiable, and `AGI_impossible_functorial` is **vacuously valid** — it carries no inhabitable hypothesis. The Coq compiles; `make` reports zero errors; `Print Assumptions` shows no extra axioms. But the proof's hypothesis is empty, so the conclusion follows by `ex falso quodlibet` and the formal apparatus does not encode the philosophical claim it names. See **Open Item #7** for the repair plan. Until repaired, the four-pathway AGI-impossibility architecture has only three live pathways (M8, M9, M11); M10's philosophical claim stands as prose, but the Coq does not back it up.
 **Location:** `/Users/schlerethderag.de/COQ/GTAC/`
 
 ---
@@ -638,6 +640,88 @@ route still has to engage the others.
    pre-publication phase. The structural content (definitions,
    theorems, proofs, audit trail) is final; the commentary is
    editorially open until the author's voice-pass is complete.
+
+### CRITICAL — must be repaired before public release
+
+7. **M10 Functor record is too weak; FunctorialAsymmetry vacuously
+   unsatisfiable.** External reviewer (round 8, 2026-04-29) identified
+   that the Functor record in `FunctorialAsymmetry.v` admits a
+   constant-Functor construction:
+
+   ```coq
+   Definition const_functor (C D : Category) (d : obj D) : Functor C D :=
+     mkFunctor C D (fun _ => d) (fun _ _ _ => id_morph D d).
+   ```
+
+   Direct Coq experiment confirms: this term type-checks, and the
+   theorem `forall (F1 F2 : Category) (d : obj F2), ~ FunctorialAsymmetry
+   F1 F2` is provable with the const_functor witness. Consequence:
+   `frame_jump_thesis` is unsatisfiable for non-empty target frames,
+   and `AGI_impossible_functorial` is vacuously valid (the proof
+   carries because its hypothesis is unsatisfiable, by ex falso
+   quodlibet). The Coq compiles cleanly; `Print Assumptions` shows no
+   extra axioms; the formal apparatus does not encode the philosophical
+   claim of frame transcendence.
+
+   **Repair plan (recommended approach: 1 + 3 combined):**
+
+   (a) **Strengthen the Functor record** by adding faithfulness as a
+   constructor obligation:
+
+   ```coq
+   Record Functor (C D : Category) : Type := mkFunctor {
+     obj_map : obj C -> obj D;
+     hom_map : forall a b : obj C, hom C a b -> hom D (obj_map a) (obj_map b);
+     hom_faithful : forall a b (m1 m2 : hom C a b),
+                      hom_map a b m1 = hom_map a b m2 -> m1 = m2
+   }.
+   ```
+
+   This blocks the const_functor (its hom_map collapses all morphisms
+   to id_d, so distinct C-morphisms map to the same D-morphism, hence
+   not faithful — provided the source has at least two distinct
+   morphisms in some hom-set). May want to also add fullness or a
+   non-degeneracy condition; faithful alone is trivially satisfied for
+   single-object thin categories, so reviewer warned this still admits
+   degenerate cases.
+
+   (b) **Adjust the proofs of `algorithmic_inaccessibility` and
+   `AGI_impossible_functorial`** to handle the new Faithful field.
+   Should be minor — the proofs do not destruct functors, they just
+   exist/eliminate them.
+
+   (c) **Add a concrete asymmetric pair to `Consistency.v`** —
+   construct two small categories C1, C2 with at least two distinct
+   morphisms in C1 such that no faithful Functor C1 → C2 exists, and
+   prove `FunctorialAsymmetry C1 C2`. This demonstrates that the
+   strengthened definition is satisfiable and not merely shifted into
+   a different vacuous regime.
+
+   (d) **Update HANDOVER fix-history #32** to document the repair.
+
+   **Estimated effort:** 1–2 hours of careful Coq work in a fresh
+   session. The author voice-pass and the M11 architecture do not
+   depend on this — they remain final. M8 (structural-analytic) and
+   M9 (capacity-level) and M11 (threshold-diagonalisation) remain
+   live AGI-impossibility pathways. Only M10's pathway is currently
+   hollow.
+
+   **Why a fresh session is recommended:** the current author session
+   is very long (nine release-candidate iterations, extensive edits
+   across many files). Coq proof adjustment requires precision; a
+   fresh session reduces the risk of context-loss errors. The
+   structural content of this open item is fully captured here so
+   that the next session has the complete diagnostic plus repair
+   plan.
+
+   **Independent reviewer's caveat:** the reviewer noted that
+   `algorithmic_frame` and `required_for_human_domain` are opaque
+   predicates and could in principle carry implicit structural
+   conditions that exclude the const_functor construction. Direct
+   experiment shows they do not — the proof of
+   `~ FunctorialAsymmetry F1 F2` goes through without invoking either
+   predicate. The repair must come from the Functor record itself,
+   not from constraints on the parameters.
 
 ### Out of scope for the formal artifact
 

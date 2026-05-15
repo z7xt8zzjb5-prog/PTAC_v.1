@@ -1,0 +1,1248 @@
+PTAC v1.0 — Build verification log
+====================================
+
+Captured:           2026-05-15T02:52:48Z
+Compiler:           The Coq Proof Assistant, version 8.18.0
+Working directory:  /Users/schlerethderag.de/COQ/PTAC
+Build command:      rm -f *.vo *.glob *.vos *.vok .*.aux && make
+
+Result
+------
+  Exit status:           0
+  Warnings:              0
+  Errors:                0
+  Source .v files:       23
+  Compiled .vo files:    23   (= 23: all source files compiled)
+
+Static source inventory (grep over *.v)
+---------------------------------------
+  Axiom declarations:           11
+  Parameter declarations:       23
+  Theorem/Lemma/Corollary/...:  140
+  Admitted / Abort / admit.:    0
+
+The full build output below contains, in particular, the Print Assumptions
+output for every main theorem (issued from All.v at the end of the build).
+A reviewer can verify any theorem's actual axiom dependency by searching
+for the theorem name and reading the listed assumption set.
+
+--- BEGIN BUILD OUTPUT ---
+COQC M00_OntologicalManifold.v
+COQC M01_FoundationalAsymmetry.v
+COQC M02_AlgorithmicSpecialization.v
+COQC M02b_OntologicalOrthogonality.v
+COQC M03_ComputabilityPath.v
+COQC M04_InformationPath.v
+COQC M12_ThreeRegimes.v
+COQC M13_QuadraticFeedback.v
+COQC M14_FrameRelativeAlpha.v
+COQC M05_ComplexityPath.v
+COQC M04b_ShannonPareto.v
+COQC M05c_InferenceTrilemma.v
+COQC M03b_RiceQuestion.v
+COQC M06_Convergence.v
+COQC M07_AlgorithmicClosure.v
+COQC M08_AGICorollary.v
+COQC M09_AGI_general.v
+COQC M10_FunctorialAsymmetry.v
+COQC M11_ConsequentialThreshold.v
+COQC Witness_Consistency.v
+COQC M15_CapacityCliff.v
+COQC M16_GodelAsymptote.v
+COQC All.v
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+Thing : Type
+AspectCandidate : Type
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+Thing : Type
+AspectCandidate : Type
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+Thing : Type
+AspectCandidate : Type
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+Thing : Type
+AspectCandidate : Type
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+loss : Answer -> Answer -> Rdefinitions.RbaseSymbolsImpl.R
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+Thing : Type
+Intermediate : Type
+Data : Type
+AspectCandidate : Type
+Answer : Type
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+loss : Answer -> Answer -> Rdefinitions.RbaseSymbolsImpl.R
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+Thing : Type
+Intermediate : Type
+Data : Type
+AspectCandidate : Type
+Answer : Type
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+loss : Answer -> Answer -> Rdefinitions.RbaseSymbolsImpl.R
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Thing : Type
+Intermediate : Type
+Data : Type
+AspectCandidate : Type
+Answer : Type
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+loss : Answer -> Answer -> Rdefinitions.RbaseSymbolsImpl.R
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Thing : Type
+Intermediate : Type
+Data : Type
+AspectCandidate : Type
+Answer : Type
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+sample_frame : Frame
+rice_theorem
+  : forall P : (Data -> Answer) -> Prop,
+    semantic_property P ->
+    nontrivial_property P ->
+    ~
+    (exists decider : (Data -> Answer) -> bool,
+       M03_ComputabilityPath.Implementable decider /\
+       (forall f : Data -> Answer, decider f = true <-> P f))
+loss_zero_iff_equal
+  : forall a1 a2 : Answer,
+    loss a1 a2 = Rdefinitions.IZR BinNums.Z0 <-> a1 = a2
+loss : Answer -> Answer -> Rdefinitions.RbaseSymbolsImpl.R
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+Thing : Type
+Intermediate : Type
+Data : Type
+AspectCandidate : Type
+Answer : Type
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+Thing : Type
+AspectCandidate : Type
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+sample_frame : Frame
+rice_theorem
+  : forall P : (Data -> Answer) -> Prop,
+    semantic_property P ->
+    nontrivial_property P ->
+    ~
+    (exists decider : (Data -> Answer) -> bool,
+       M03_ComputabilityPath.Implementable decider /\
+       (forall f : Data -> Answer, decider f = true <-> P f))
+loss_zero_iff_equal
+  : forall a1 a2 : Answer,
+    loss a1 a2 = Rdefinitions.IZR BinNums.Z0 <-> a1 = a2
+loss : Answer -> Answer -> Rdefinitions.RbaseSymbolsImpl.R
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+Thing : Type
+Intermediate : Type
+M03_ComputabilityPath.Implementable : ((Data -> Answer) -> bool) -> Prop
+Data : Type
+AspectCandidate : Type
+Answer : Type
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+shannon_capacity_pos
+  : forall omega : Model,
+    Rdefinitions.Rgt (shannon_capacity omega) (Rdefinitions.IZR BinNums.Z0)
+shannon_capacity : Model -> Rdefinitions.RbaseSymbolsImpl.R
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Thing : Type
+AspectCandidate : Type
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+shannon_capacity_pos
+  : forall omega : Model,
+    Rdefinitions.Rgt (shannon_capacity omega) (Rdefinitions.IZR BinNums.Z0)
+shannon_capacity : Model -> Rdefinitions.RbaseSymbolsImpl.R
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Thing : Type
+AspectCandidate : Type
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+incorporate : Env -> Data -> Env
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+alpha_eff : Frame -> Env -> Rdefinitions.RbaseSymbolsImpl.R
+Intermediate : Type
+Env : Type
+Data : Type
+Answer : Type
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+incorporate : Env -> Data -> Env
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+alpha_eff : Frame -> Env -> Rdefinitions.RbaseSymbolsImpl.R
+Intermediate : Type
+Env : Type
+Data : Type
+Answer : Type
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+incorporate : Env -> Data -> Env
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+alpha_eff : Frame -> Env -> Rdefinitions.RbaseSymbolsImpl.R
+Intermediate : Type
+Env : Type
+Data : Type
+Answer : Type
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+incorporate : Env -> Data -> Env
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+alpha_eff : Frame -> Env -> Rdefinitions.RbaseSymbolsImpl.R
+Intermediate : Type
+Env : Type
+Data : Type
+Answer : Type
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+alpha_eff : Frame -> Env -> Rdefinitions.RbaseSymbolsImpl.R
+Intermediate : Type
+Env : Type
+Data : Type
+Answer : Type
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+alpha_eff : Frame -> Env -> Rdefinitions.RbaseSymbolsImpl.R
+Intermediate : Type
+Env : Type
+Data : Type
+Answer : Type
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+alpha_eff : Frame -> Env -> Rdefinitions.RbaseSymbolsImpl.R
+Intermediate : Type
+Env : Type
+Data : Type
+Answer : Type
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+Thing : Type
+AspectCandidate : Type
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+kolmogorov_complexity_unbounded
+  : forall B : Rdefinitions.RbaseSymbolsImpl.R,
+    exists a : Aspect, Rdefinitions.Rgt (M05_ComplexityPath.K a) B
+capacity : Model -> Rdefinitions.RbaseSymbolsImpl.R
+Thing : Type
+AspectCandidate : Type
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+kolmogorov_complexity_unbounded
+  : forall B : Rdefinitions.RbaseSymbolsImpl.R,
+    exists a : Aspect, Rdefinitions.Rgt (M05_ComplexityPath.K a) B
+chaitin_self_blindness
+  : forall omega : Model,
+    ~
+    (exists decider : Aspect -> bool,
+       Implementable decider /\
+       (forall a : Aspect,
+        decider a = true <->
+        Rdefinitions.Rgt (M05_ComplexityPath.K a) (capacity omega)))
+capacity : Model -> Rdefinitions.RbaseSymbolsImpl.R
+Thing : Type
+M05_ComplexityPath.K : Aspect -> Rdefinitions.RbaseSymbolsImpl.R
+Implementable : (Aspect -> bool) -> Prop
+AspectCandidate : Type
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+kolmogorov_complexity_unbounded
+  : forall B : Rdefinitions.RbaseSymbolsImpl.R,
+    exists a : Aspect, Rdefinitions.Rgt (M05_ComplexityPath.K a) B
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+capacity : Model -> Rdefinitions.RbaseSymbolsImpl.R
+Thing : Type
+M05_ComplexityPath.K : Aspect -> Rdefinitions.RbaseSymbolsImpl.R
+AspectCandidate : Type
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+h_pareto_closed_form
+  : forall alpha x_min : Rdefinitions.RbaseSymbolsImpl.R,
+    Rdefinitions.Rgt alpha (Rdefinitions.IZR (BinNums.Zpos BinNums.xH)) ->
+    Rdefinitions.Rgt x_min (Rdefinitions.IZR BinNums.Z0) ->
+    h_pareto alpha x_min =
+    Rdefinitions.RbaseSymbolsImpl.Rplus
+      (Rdefinitions.RbaseSymbolsImpl.Rplus
+         (Rpower.ln
+            (Rdefinitions.Rdiv x_min
+               (Rdefinitions.Rminus alpha
+                  (Rdefinitions.IZR (BinNums.Zpos BinNums.xH)))))
+         (Rdefinitions.IZR (BinNums.Zpos BinNums.xH)))
+      (Rdefinitions.Rdiv (Rdefinitions.IZR (BinNums.Zpos BinNums.xH))
+         (Rdefinitions.Rminus alpha
+            (Rdefinitions.IZR (BinNums.Zpos BinNums.xH))))
+h_pareto
+  : Rdefinitions.RbaseSymbolsImpl.R ->
+    Rdefinitions.RbaseSymbolsImpl.R -> Rdefinitions.RbaseSymbolsImpl.R
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+h_pareto_closed_form
+  : forall alpha x_min : Rdefinitions.RbaseSymbolsImpl.R,
+    Rdefinitions.Rgt alpha (Rdefinitions.IZR (BinNums.Zpos BinNums.xH)) ->
+    Rdefinitions.Rgt x_min (Rdefinitions.IZR BinNums.Z0) ->
+    h_pareto alpha x_min =
+    Rdefinitions.RbaseSymbolsImpl.Rplus
+      (Rdefinitions.RbaseSymbolsImpl.Rplus
+         (Rpower.ln
+            (Rdefinitions.Rdiv x_min
+               (Rdefinitions.Rminus alpha
+                  (Rdefinitions.IZR (BinNums.Zpos BinNums.xH)))))
+         (Rdefinitions.IZR (BinNums.Zpos BinNums.xH)))
+      (Rdefinitions.Rdiv (Rdefinitions.IZR (BinNums.Zpos BinNums.xH))
+         (Rdefinitions.Rminus alpha
+            (Rdefinitions.IZR (BinNums.Zpos BinNums.xH))))
+h_pareto
+  : Rdefinitions.RbaseSymbolsImpl.R ->
+    Rdefinitions.RbaseSymbolsImpl.R -> Rdefinitions.RbaseSymbolsImpl.R
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Closed under the global context
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+church_turing_identification
+  : forall delta rho_eps : Rdefinitions.RbaseSymbolsImpl.R,
+    ImplementableSystem delta rho_eps ->
+    StructurallyAlgorithmic delta rho_eps
+algorithmic_rho_eps_closure
+  : forall delta rho_eps : Rdefinitions.RbaseSymbolsImpl.R,
+    StructurallyAlgorithmic delta rho_eps ->
+    Rdefinitions.RbaseSymbolsImpl.Rplus delta rho_eps <>
+    Rdefinitions.IZR BinNums.Z0 -> rho_eps = Rdefinitions.IZR BinNums.Z0
+ImplementableSystem
+  : Rdefinitions.RbaseSymbolsImpl.R ->
+    Rdefinitions.RbaseSymbolsImpl.R -> Prop
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+church_turing_identification
+  : forall delta rho_eps : Rdefinitions.RbaseSymbolsImpl.R,
+    ImplementableSystem delta rho_eps ->
+    StructurallyAlgorithmic delta rho_eps
+algorithmic_rho_eps_closure
+  : forall delta rho_eps : Rdefinitions.RbaseSymbolsImpl.R,
+    StructurallyAlgorithmic delta rho_eps ->
+    Rdefinitions.RbaseSymbolsImpl.Rplus delta rho_eps <>
+    Rdefinitions.IZR BinNums.Z0 -> rho_eps = Rdefinitions.IZR BinNums.Z0
+ImplementableSystem
+  : Rdefinitions.RbaseSymbolsImpl.R ->
+    Rdefinitions.RbaseSymbolsImpl.R -> Prop
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+church_turing_identification
+  : forall delta rho_eps : Rdefinitions.RbaseSymbolsImpl.R,
+    ImplementableSystem delta rho_eps ->
+    StructurallyAlgorithmic delta rho_eps
+algorithmic_rho_eps_closure
+  : forall delta rho_eps : Rdefinitions.RbaseSymbolsImpl.R,
+    StructurallyAlgorithmic delta rho_eps ->
+    Rdefinitions.RbaseSymbolsImpl.Rplus delta rho_eps <>
+    Rdefinitions.IZR BinNums.Z0 -> rho_eps = Rdefinitions.IZR BinNums.Z0
+ImplementableSystem
+  : Rdefinitions.RbaseSymbolsImpl.R ->
+    Rdefinitions.RbaseSymbolsImpl.R -> Prop
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+church_turing_identification
+  : forall delta rho_eps : Rdefinitions.RbaseSymbolsImpl.R,
+    ImplementableSystem delta rho_eps ->
+    StructurallyAlgorithmic delta rho_eps
+algorithmic_rho_eps_closure
+  : forall delta rho_eps : Rdefinitions.RbaseSymbolsImpl.R,
+    StructurallyAlgorithmic delta rho_eps ->
+    Rdefinitions.RbaseSymbolsImpl.Rplus delta rho_eps <>
+    Rdefinitions.IZR BinNums.Z0 -> rho_eps = Rdefinitions.IZR BinNums.Z0
+ImplementableSystem
+  : Rdefinitions.RbaseSymbolsImpl.R ->
+    Rdefinitions.RbaseSymbolsImpl.R -> Prop
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+church_turing_identification
+  : forall delta rho_eps : Rdefinitions.RbaseSymbolsImpl.R,
+    ImplementableSystem delta rho_eps ->
+    StructurallyAlgorithmic delta rho_eps
+algorithmic_rho_eps_closure
+  : forall delta rho_eps : Rdefinitions.RbaseSymbolsImpl.R,
+    StructurallyAlgorithmic delta rho_eps ->
+    Rdefinitions.RbaseSymbolsImpl.Rplus delta rho_eps <>
+    Rdefinitions.IZR BinNums.Z0 -> rho_eps = Rdefinitions.IZR BinNums.Z0
+ImplementableSystem
+  : Rdefinitions.RbaseSymbolsImpl.R ->
+    Rdefinitions.RbaseSymbolsImpl.R -> Prop
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+sample_frame : Frame
+rice_theorem
+  : forall P : (Data -> Answer) -> Prop,
+    semantic_property P ->
+    nontrivial_property P ->
+    ~
+    (exists decider : (Data -> Answer) -> bool,
+       M03_ComputabilityPath.Implementable decider /\
+       (forall f : Data -> Answer, decider f = true <-> P f))
+loss_zero_iff_equal
+  : forall a1 a2 : Answer,
+    loss a1 a2 = Rdefinitions.IZR BinNums.Z0 <-> a1 = a2
+loss : Answer -> Answer -> Rdefinitions.RbaseSymbolsImpl.R
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+Thing : Type
+Intermediate : Type
+Data : Type
+AspectCandidate : Type
+Answer : Type
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+shannon_capacity_pos
+  : forall omega : Model,
+    Rdefinitions.Rgt (shannon_capacity omega) (Rdefinitions.IZR BinNums.Z0)
+shannon_capacity : Model -> Rdefinitions.RbaseSymbolsImpl.R
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Thing : Type
+AspectCandidate : Type
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+shannon_capacity_pos
+  : forall omega : Model,
+    Rdefinitions.Rgt (shannon_capacity omega) (Rdefinitions.IZR BinNums.Z0)
+shannon_capacity : Model -> Rdefinitions.RbaseSymbolsImpl.R
+is_human_relevant : Rdefinitions.RbaseSymbolsImpl.R -> Prop
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Thing : Type
+AspectCandidate : Type
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+shannon_capacity_pos
+  : forall omega : Model,
+    Rdefinitions.Rgt (shannon_capacity omega) (Rdefinitions.IZR BinNums.Z0)
+shannon_capacity : Model -> Rdefinitions.RbaseSymbolsImpl.R
+is_human_relevant : Rdefinitions.RbaseSymbolsImpl.R -> Prop
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Thing : Type
+AspectCandidate : Type
+Closed under the global context
+Axioms:
+required_frame : Category -> Prop
+operating_frame : Category -> Prop
+Axioms:
+required_frame : Category -> Prop
+operating_frame : Category -> Prop
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+shannon_capacity : Model -> Rdefinitions.RbaseSymbolsImpl.R
+is_human_relevant : Rdefinitions.RbaseSymbolsImpl.R -> Prop
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+failure_solved_partition
+  : forall omega : Model,
+    Rdefinitions.RbaseSymbolsImpl.Rplus
+      (consequential_share
+         (fun alpha : Rdefinitions.RbaseSymbolsImpl.R =>
+          is_human_relevant alpha /\
+          pareto_regime alpha (shannon_capacity omega)))
+      (consequential_share
+         (fun alpha : Rdefinitions.RbaseSymbolsImpl.R =>
+          is_human_relevant alpha /\
+          Rdefinitions.Rle (H_required alpha) (shannon_capacity omega))) =
+    Rdefinitions.IZR (BinNums.Zpos BinNums.xH)
+consequential_share
+  : (Rdefinitions.RbaseSymbolsImpl.R -> Prop) ->
+    Rdefinitions.RbaseSymbolsImpl.R
+Thing : Type
+AspectCandidate : Type
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+shannon_capacity_pos
+  : forall omega : Model,
+    Rdefinitions.Rgt (shannon_capacity omega) (Rdefinitions.IZR BinNums.Z0)
+shannon_capacity : Model -> Rdefinitions.RbaseSymbolsImpl.R
+is_human_relevant : Rdefinitions.RbaseSymbolsImpl.R -> Prop
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+failure_solved_partition
+  : forall omega : Model,
+    Rdefinitions.RbaseSymbolsImpl.Rplus
+      (consequential_share
+         (fun alpha : Rdefinitions.RbaseSymbolsImpl.R =>
+          is_human_relevant alpha /\
+          pareto_regime alpha (shannon_capacity omega)))
+      (consequential_share
+         (fun alpha : Rdefinitions.RbaseSymbolsImpl.R =>
+          is_human_relevant alpha /\
+          Rdefinitions.Rle (H_required alpha) (shannon_capacity omega))) =
+    Rdefinitions.IZR (BinNums.Zpos BinNums.xH)
+consequential_share
+  : (Rdefinitions.RbaseSymbolsImpl.R -> Prop) ->
+    Rdefinitions.RbaseSymbolsImpl.R
+Thing : Type
+AspectCandidate : Type
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+shannon_capacity_pos
+  : forall omega : Model,
+    Rdefinitions.Rgt (shannon_capacity omega) (Rdefinitions.IZR BinNums.Z0)
+shannon_capacity : Model -> Rdefinitions.RbaseSymbolsImpl.R
+is_human_relevant : Rdefinitions.RbaseSymbolsImpl.R -> Prop
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+failure_solved_partition
+  : forall omega : Model,
+    Rdefinitions.RbaseSymbolsImpl.Rplus
+      (consequential_share
+         (fun alpha : Rdefinitions.RbaseSymbolsImpl.R =>
+          is_human_relevant alpha /\
+          pareto_regime alpha (shannon_capacity omega)))
+      (consequential_share
+         (fun alpha : Rdefinitions.RbaseSymbolsImpl.R =>
+          is_human_relevant alpha /\
+          Rdefinitions.Rle (H_required alpha) (shannon_capacity omega))) =
+    Rdefinitions.IZR (BinNums.Zpos BinNums.xH)
+consequential_share
+  : (Rdefinitions.RbaseSymbolsImpl.R -> Prop) ->
+    Rdefinitions.RbaseSymbolsImpl.R
+Thing : Type
+AspectCandidate : Type
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+sample_frame : Frame
+rice_theorem
+  : forall P : (Data -> Answer) -> Prop,
+    semantic_property P ->
+    nontrivial_property P ->
+    ~
+    (exists decider : (Data -> Answer) -> bool,
+       M03_ComputabilityPath.Implementable decider /\
+       (forall f : Data -> Answer, decider f = true <-> P f))
+loss_zero_iff_equal
+  : forall a1 a2 : Answer,
+    loss a1 a2 = Rdefinitions.IZR BinNums.Z0 <-> a1 = a2
+loss : Answer -> Answer -> Rdefinitions.RbaseSymbolsImpl.R
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+Thing : Type
+Intermediate : Type
+M03_ComputabilityPath.Implementable : ((Data -> Answer) -> bool) -> Prop
+Data : Type
+AspectCandidate : Type
+Answer : Type
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+shannon_capacity_pos
+  : forall omega : Model,
+    Rdefinitions.Rgt (shannon_capacity omega) (Rdefinitions.IZR BinNums.Z0)
+shannon_capacity : Model -> Rdefinitions.RbaseSymbolsImpl.R
+sample_frame : Frame
+rice_theorem
+  : forall P : (Data -> Answer) -> Prop,
+    semantic_property P ->
+    nontrivial_property P ->
+    ~
+    (exists decider : (Data -> Answer) -> bool,
+       M03_ComputabilityPath.Implementable decider /\
+       (forall f : Data -> Answer, decider f = true <-> P f))
+loss_zero_iff_equal
+  : forall a1 a2 : Answer,
+    loss a1 a2 = Rdefinitions.IZR BinNums.Z0 <-> a1 = a2
+loss : Answer -> Answer -> Rdefinitions.RbaseSymbolsImpl.R
+kolmogorov_complexity_unbounded
+  : forall B : Rdefinitions.RbaseSymbolsImpl.R,
+    exists a : Aspect, Rdefinitions.Rgt (M05_ComplexityPath.K a) B
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+chaitin_self_blindness
+  : forall omega : Model,
+    ~
+    (exists decider : Aspect -> bool,
+       Implementable decider /\
+       (forall a : Aspect,
+        decider a = true <->
+        Rdefinitions.Rgt (M05_ComplexityPath.K a) (capacity omega)))
+capacity : Model -> Rdefinitions.RbaseSymbolsImpl.R
+Thing : Type
+M05_ComplexityPath.K : Aspect -> Rdefinitions.RbaseSymbolsImpl.R
+Intermediate : Type
+Implementable : (Aspect -> bool) -> Prop
+M03_ComputabilityPath.Implementable : ((Data -> Answer) -> bool) -> Prop
+Data : Type
+AspectCandidate : Type
+Answer : Type
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+shannon_capacity_pos
+  : forall omega : Model,
+    Rdefinitions.Rgt (shannon_capacity omega) (Rdefinitions.IZR BinNums.Z0)
+shannon_capacity : Model -> Rdefinitions.RbaseSymbolsImpl.R
+sample_frame : Frame
+rice_theorem
+  : forall P : (Data -> Answer) -> Prop,
+    semantic_property P ->
+    nontrivial_property P ->
+    ~
+    (exists decider : (Data -> Answer) -> bool,
+       M03_ComputabilityPath.Implementable decider /\
+       (forall f : Data -> Answer, decider f = true <-> P f))
+loss_zero_iff_equal
+  : forall a1 a2 : Answer,
+    loss a1 a2 = Rdefinitions.IZR BinNums.Z0 <-> a1 = a2
+loss : Answer -> Answer -> Rdefinitions.RbaseSymbolsImpl.R
+kolmogorov_complexity_unbounded
+  : forall B : Rdefinitions.RbaseSymbolsImpl.R,
+    exists a : Aspect, Rdefinitions.Rgt (M05_ComplexityPath.K a) B
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+chaitin_self_blindness
+  : forall omega : Model,
+    ~
+    (exists decider : Aspect -> bool,
+       Implementable decider /\
+       (forall a : Aspect,
+        decider a = true <->
+        Rdefinitions.Rgt (M05_ComplexityPath.K a) (capacity omega)))
+capacity : Model -> Rdefinitions.RbaseSymbolsImpl.R
+Thing : Type
+M05_ComplexityPath.K : Aspect -> Rdefinitions.RbaseSymbolsImpl.R
+Intermediate : Type
+Implementable : (Aspect -> bool) -> Prop
+M03_ComputabilityPath.Implementable : ((Data -> Answer) -> bool) -> Prop
+Data : Type
+AspectCandidate : Type
+Answer : Type
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+shannon_capacity_pos
+  : forall omega : Model,
+    Rdefinitions.Rgt (shannon_capacity omega) (Rdefinitions.IZR BinNums.Z0)
+shannon_capacity : Model -> Rdefinitions.RbaseSymbolsImpl.R
+kolmogorov_complexity_unbounded
+  : forall B : Rdefinitions.RbaseSymbolsImpl.R,
+    exists a : Aspect, Rdefinitions.Rgt (M05_ComplexityPath.K a) B
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+capacity : Model -> Rdefinitions.RbaseSymbolsImpl.R
+Thing : Type
+M05_ComplexityPath.K : Aspect -> Rdefinitions.RbaseSymbolsImpl.R
+AspectCandidate : Type
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+shannon_capacity_pos
+  : forall omega : Model,
+    Rdefinitions.Rgt (shannon_capacity omega) (Rdefinitions.IZR BinNums.Z0)
+shannon_capacity : Model -> Rdefinitions.RbaseSymbolsImpl.R
+sample_frame : Frame
+rice_theorem
+  : forall P : (Data -> Answer) -> Prop,
+    semantic_property P ->
+    nontrivial_property P ->
+    ~
+    (exists decider : (Data -> Answer) -> bool,
+       M03_ComputabilityPath.Implementable decider /\
+       (forall f : Data -> Answer, decider f = true <-> P f))
+loss_zero_iff_equal
+  : forall a1 a2 : Answer,
+    loss a1 a2 = Rdefinitions.IZR BinNums.Z0 <-> a1 = a2
+loss : Answer -> Answer -> Rdefinitions.RbaseSymbolsImpl.R
+kolmogorov_complexity_unbounded
+  : forall B : Rdefinitions.RbaseSymbolsImpl.R,
+    exists a : Aspect, Rdefinitions.Rgt (M05_ComplexityPath.K a) B
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+chaitin_self_blindness
+  : forall omega : Model,
+    ~
+    (exists decider : Aspect -> bool,
+       Implementable decider /\
+       (forall a : Aspect,
+        decider a = true <->
+        Rdefinitions.Rgt (M05_ComplexityPath.K a) (capacity omega)))
+capacity : Model -> Rdefinitions.RbaseSymbolsImpl.R
+Thing : Type
+M05_ComplexityPath.K : Aspect -> Rdefinitions.RbaseSymbolsImpl.R
+Intermediate : Type
+Implementable : (Aspect -> bool) -> Prop
+M03_ComputabilityPath.Implementable : ((Data -> Answer) -> bool) -> Prop
+Data : Type
+AspectCandidate : Type
+Answer : Type
+Axioms:
+valid_aspect : Thing -> AspectCandidate -> Prop
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+shannon_capacity_pos
+  : forall omega : Model,
+    Rdefinitions.Rgt (shannon_capacity omega) (Rdefinitions.IZR BinNums.Z0)
+shannon_capacity : Model -> Rdefinitions.RbaseSymbolsImpl.R
+is_human_relevant : Rdefinitions.RbaseSymbolsImpl.R -> Prop
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+failure_solved_partition
+  : forall omega : Model,
+    Rdefinitions.RbaseSymbolsImpl.Rplus
+      (consequential_share
+         (fun alpha : Rdefinitions.RbaseSymbolsImpl.R =>
+          is_human_relevant alpha /\
+          pareto_regime alpha (shannon_capacity omega)))
+      (consequential_share
+         (fun alpha : Rdefinitions.RbaseSymbolsImpl.R =>
+          is_human_relevant alpha /\
+          Rdefinitions.Rle (H_required alpha) (shannon_capacity omega))) =
+    Rdefinitions.IZR (BinNums.Zpos BinNums.xH)
+consequential_share
+  : (Rdefinitions.RbaseSymbolsImpl.R -> Prop) ->
+    Rdefinitions.RbaseSymbolsImpl.R
+Thing : Type
+AspectCandidate : Type
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Closed under the global context
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Closed under the global context
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+Closed under the global context
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Description.constructive_definite_description
+  : forall (A : Type) (P : A -> Prop), (exists ! x : A, P x) -> {x : A | P x}
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+Description.constructive_definite_description
+  : forall (A : Type) (P : A -> Prop), (exists ! x : A, P x) -> {x : A | P x}
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+
+--- END BUILD OUTPUT ---

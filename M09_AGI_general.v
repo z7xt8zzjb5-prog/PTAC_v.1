@@ -1,12 +1,12 @@
 (* ================================================================== *)
-(* MODULE 9: AGI in the General Sense — Schlereth Synthesis            *)
+(* MODULE 9: AGI in the General Sense — capacity-level reframing       *)
 (*                                                                     *)
-(* General Theory of Algorithmic Cognition                             *)
+(* Prolegomena to a Theory of Algorithmic Cognition I                             *)
 (* M. M. Schlereth, 2026                                               *)
 (*                                                                     *)
-(* Module 8 (AGICorollary) shows a STRUCTURAL impossibility: no        *)
+(* Module 8 (M08_AGICorollary) shows a STRUCTURAL impossibility: no        *)
 (* implementable halting system can simultaneously satisfy delta = 0  *)
-(* and epsilon = 0. To turn that result into an EMPIRICAL claim about *)
+(* and rho_eps = 0. To turn that result into an EMPIRICAL claim about *)
 (* real-world AGI, two things have to be added. First, an explicit    *)
 (* AGI definition broad enough to cover the working definitions used  *)
 (* by major labs and researchers (OpenAI, DeepMind, IBM, Legg/Hutter,  *)
@@ -40,7 +40,7 @@
 (* Model-level autonomy: the candidate is represented as a single     *)
 (* Model (M1), not as a CSI-style composition across an outside       *)
 (* boundary. The specifically algorithmic restrictions —              *)
-(* implementability, halting, epsilon = 0, no oracle-like outside    *)
+(* implementability, halting, rho_eps = 0, no oracle-like outside    *)
 (* during operation — are not formalised here; they live in M8 via   *)
 (* AGI_claim and ImplementableSystem. M9 is intentionally model-      *)
 (* general so that the impossibility holds even for non-algorithmic  *)
@@ -55,7 +55,7 @@
 (*                                                                     *)
 (* DIVISION OF LABOUR ACROSS MODULES.                                   *)
 (*                                                                     *)
-(*   - M8  (AGICorollary)        : structural-algorithmic              *)
+(*   - M8  (M08_AGICorollary)        : structural-algorithmic              *)
 (*                                  impossibility — implementable +    *)
 (*                                  halting + conserved + openness    *)
 (*                                  inconsistent. Strict algorithmic   *)
@@ -65,7 +65,7 @@
 (*                                  inconsistent with universal        *)
 (*                                  human-relevant coverage. Holds   *)
 (*                                  for every Model in the M1 sense.  *)
-(*   - M10 (FunctorialAsymmetry) : category-theoretic impossibility   *)
+(*   - M10 (M10_FunctorialAsymmetry) : category-theoretic impossibility   *)
 (*                                  — algorithmic frame + Frame-Jump *)
 (*                                  Thesis inconsistent with class-   *)
 (*                                  based AGI definition.              *)
@@ -92,7 +92,7 @@
 (* existence-form thesis. Existence of one failure-regime alpha does  *)
 (* not by itself imply that more than half of consequential weight   *)
 (* lies there. The threshold reading therefore requires a stronger   *)
-(* dominance-form thesis, formalised in M11 (ConsequentialThreshold) *)
+(* dominance-form thesis, formalised in M11 (M11_ConsequentialThreshold) *)
 (* as pareto_dominance_thesis and connected to AGI-impossibility via *)
 (* the diagonalisation theorem AGI_threshold_requires_distribution.   *)
 (*                                                                     *)
@@ -105,8 +105,8 @@
 (* both sides.                                                          *)
 (* ================================================================== *)
 
-Require Import FoundationalAsymmetry.
-Require Import InformationPath.
+Require Import M01_FoundationalAsymmetry.
+Require Import M04_InformationPath.
 Require Import Coq.Reals.Reals.
 Require Import Coq.micromega.Lra.
 Open Scope R_scope.
@@ -169,10 +169,10 @@ Definition pareto_mu_thesis : Prop :=
     exists alpha, is_human_relevant alpha /\ pareto_regime alpha C.
 
 (* ------------------------------------------------------------------ *)
-(* AGI in the general (Schlereth synthesis) sense                      *)
+(* AGI in the general (capacity-level) sense                            *)
 (* ------------------------------------------------------------------ *)
 
-(* AGI_general omega: omega is a Model that, faced with any human-    *)
+(* M09_AGI_general omega: omega is a Model that, faced with any human-    *)
 (* relevant problem alpha, reliably infers (H <= C). This is the      *)
 (* consolidated definition from ICB I §2.3, designed to be compatible *)
 (* with the working definitions of all major labs and researchers.     *)
@@ -205,7 +205,7 @@ Definition pareto_mu_thesis : Prop :=
 (* not formalised here. The Coq theorem strictly rules out only the  *)
 (* universal-coverage reading; aggregate readings inherit the         *)
 (* impossibility under the additional dominance assumption.            *)
-Definition AGI_general (omega : Model) : Prop :=
+Definition M09_AGI_general (omega : Model) : Prop :=
   forall (alpha : R),
     is_human_relevant alpha ->
     H_required alpha <= shannon_capacity omega.
@@ -214,14 +214,14 @@ Definition AGI_general (omega : Model) : Prop :=
 (* The impossibility (direct form)                                     *)
 (* ------------------------------------------------------------------ *)
 
-(* No Model satisfies AGI_general under the Pareto-mu thesis. Direct   *)
+(* No Model satisfies M09_AGI_general under the Pareto-mu thesis. Direct   *)
 (* contradiction: every_model_has_failure_regime (M4) gives H > C on  *)
-(* the witness alpha, but AGI_general demands H <= C on the same      *)
+(* the witness alpha, but M09_AGI_general demands H <= C on the same      *)
 (* alpha (since the witness is human-relevant). *)
 Theorem AGI_general_impossible :
   forall (omega : Model),
     pareto_mu_thesis ->
-    ~ AGI_general omega.
+    ~ M09_AGI_general omega.
 Proof.
   intros omega Hthesis HAGI.
   pose proof (Hthesis (shannon_capacity omega) (shannon_capacity_pos omega))
@@ -246,7 +246,7 @@ Qed.
 (* statistics literature, not a hidden axiom of the formalism.        *)
 Theorem AGI_general_requires_non_pareto_world :
   forall (omega : Model),
-    AGI_general omega -> ~ pareto_mu_thesis.
+    M09_AGI_general omega -> ~ pareto_mu_thesis.
 Proof.
   intros omega HAGI Hthesis.
   apply (AGI_general_impossible omega Hthesis HAGI).
@@ -268,7 +268,7 @@ Qed.
 (*     Model — algorithmic or otherwise — can satisfy universal     *)
 (*     human-relevant coverage under the Pareto-mu thesis. The      *)
 (*     algorithmic specifications (implementable, halting,          *)
-(*     epsilon = 0) are NOT formalised here; they live in M8. M9    *)
+(*     rho_eps = 0) are NOT formalised here; they live in M8. M9    *)
 (*     therefore strengthens the framework along a different axis:  *)
 (*     not the strict algorithmic class, but the broader            *)
 (*     finite-capacity Model class.                                  *)
@@ -290,7 +290,7 @@ Qed.
 (*   - It does not assert that compositional architectures (CSI,      *)
 (*     Volume 2) are also impossible. The autonomy condition in the   *)
 (*     AGI definition is essential: a system composed with non-      *)
-(*     algorithmic judgment under residue is not ruled out.            *)
+(*     algorithmic cognition under residue is not ruled out.           *)
 (*                                                                     *)
 (*   - It does not assert that machine learning is useless within     *)
 (*     truncated input regimes (alpha > 1 + 1/C). The impossibility  *)
@@ -300,8 +300,8 @@ Qed.
 (*                                                                     *)
 (*   - It does not formalize the empirical Pareto-mu thesis itself —   *)
 (*     that is Level-3 work, defended in the accompanying papers     *)
-(*     (ICB I-III, Rosetta 1.3) by appeal to Taleb (2020), Resnick    *)
-(*     (2007), and the heavy-tail statistics literature.               *)
+(*     (ICB I-III) by appeal to Taleb (2020), Resnick (2007), and    *)
+(*     the heavy-tail statistics literature.                            *)
 (*                                                                     *)
 (*   - It does not adjudicate the >50 percent threshold from ICB I    *)
 (*     §2.3. The threshold lives in the instantiation of               *)

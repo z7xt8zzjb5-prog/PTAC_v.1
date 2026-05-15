@@ -1,7 +1,7 @@
 (* ================================================================== *)
 (* MODULE: Shannon-Pareto                                              *)
 (*                                                                     *)
-(* General Theory of Algorithmic Cognition                             *)
+(* Prolegomena to a Theory of Algorithmic Cognition I                             *)
 (* M. M. Schlereth, 2026                                               *)
 (*                                                                     *)
 (* Analytical grounding of H = 1/(alpha - 1).                          *)

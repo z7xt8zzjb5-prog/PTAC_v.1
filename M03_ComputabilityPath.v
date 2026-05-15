@@ -1,7 +1,7 @@
 (* ================================================================== *)
 (* MODULE 3: The Computability Path                                    *)
 (*                                                                     *)
-(* General Theory of Algorithmic Cognition                             *)
+(* Prolegomena to a Theory of Algorithmic Cognition I                             *)
 (* M. M. Schlereth, 2026                                               *)
 (*                                                                     *)
 (* Frame-adequacy as a semantic property of computable functions is   *)
@@ -13,8 +13,8 @@
 (* computability path of the triangulation.                            *)
 (* ================================================================== *)
 
-Require Import FoundationalAsymmetry.
-Require Import AlgorithmicSpecialization.
+Require Import M01_FoundationalAsymmetry.
+Require Import M02_AlgorithmicSpecialization.
 Require Import Coq.Reals.Reals.
 Require Import Coq.micromega.Lra.
 Open Scope R_scope.
@@ -172,6 +172,94 @@ Qed.
 (* Remark on self-diagnosis: this result immediately implies that no  *)
 (* algorithmic mechanism can tell the system whether its own           *)
 (* apply_frame is adequate. A stronger formulation of this             *)
-(* self-reference aspect belongs in Module 6 (Convergence), where the *)
+(* self-reference aspect belongs in Module 6 (M06_Convergence), where the *)
 (* structural identity with Chaitin's self-reference is made visible. *)
+
+(* ------------------------------------------------------------------ *)
+(* AGI-impossibility via the Computability Path (direct M0 reading)   *)
+(* ------------------------------------------------------------------ *)
+
+(* AGI in the Computability sense (the prose argument): a halting     *)
+(* algorithmic system is finitely described and must halt with a       *)
+(* clear result for every input. Coverage is the demand that for      *)
+(* every aspect of the modeled, the system contains it — that is,    *)
+(* every aspect is something the system's frame formulates. The       *)
+(* moment the modeled has more valid aspects than the finite frame    *)
+(* can ever exhaust (M0's valid_unbounded), this coverage demand is   *)
+(* structurally unfulfillable.                                          *)
+(*                                                                     *)
+(* This is the route that does NOT go through Rice's theorem or any  *)
+(* axiomatic textbook import. It uses only M0's commitment            *)
+(* (unbounded valid manifold) lifted by M1's Model record (every      *)
+(* Model has a finite access frame) into a direct contradiction with *)
+(* the coverage demand. The argument in prose: a finite algorithm     *)
+(* halting on every input cannot produce correct results across an   *)
+(* unbounded aspect manifold — there are always aspects beyond the   *)
+(* frame's reach.                                                       *)
+Definition AGI_computability (omega : Model) : Prop :=
+  forall (a : Aspect), aspect_of a (modeled omega) -> contains omega a.
+
+(* HEADLINE THEOREM (Computability route, direct from M0).            *)
+(* No Model satisfies AGI_computability. The proof is a four-line     *)
+(* unpacking of foundational_asymmetry: M1 supplies an aspect a of    *)
+(* the modeled domain that is not in contains; AGI_computability     *)
+(* would demand it. The contradiction is direct, with no Rice axiom  *)
+(* and no Implementable predicate consumed. The audit-trail consumes *)
+(* exactly M0 (valid_aspect, Thing, AspectCandidate) plus the         *)
+(* implicit classical-stdlib bridges that M1 inherits from the Real  *)
+(* number imports of downstream modules — but no textbook import of  *)
+(* Rice, Shannon, or Kolmogorov.                                       *)
+(*                                                                     *)
+(* This sits parallel to AGI_impossible (M8), which is a parametric   *)
+(* (delta, rho_eps)-route through Trilemma + Algorithmic Closure. M8 *)
+(* is in fact M0-free in its Coq audit; the present theorem closes   *)
+(* that gap by providing a Computability-route AGI-impossibility that *)
+(* IS directly M0-fundamental, alongside the Shannon-route in M4 and *)
+(* the Kolmogorov-route in M5. *)
+Theorem AGI_impossible_via_computability :
+  forall (omega : Model), ~ AGI_computability omega.
+Proof.
+  intros omega HAGI.
+  destruct (foundational_asymmetry omega) as [a [Hin Hnotin]].
+  apply Hnotin. apply HAGI. exact Hin.
+Qed.
+
+(* ------------------------------------------------------------------ *)
+(* AGI-impossibility via Rice (the Rice-axiomatic route)               *)
+(* ------------------------------------------------------------------ *)
+
+(* AGI in the Rice-internal-decider sense: for every algorithmic       *)
+(* domain D and tolerance eps, the system exhibits an implementable    *)
+(* decider for the adequacy of arbitrary Data -> Answer functions on  *)
+(* D at tolerance eps. This is the strongest internal-decision         *)
+(* claim a system could make: it could verify, from inside, whether    *)
+(* any candidate function adequately solves any given algorithmic     *)
+(* domain at any tolerance.                                              *)
+(*                                                                     *)
+(* This is parallel to AGI_computability above, but where              *)
+(* AGI_computability used M0/M1 directly (every aspect contained),    *)
+(* AGI_rice consumes the Rice axiom rice_theorem in M3 to derive the  *)
+(* impossibility. The two theorems are formally independent — they    *)
+(* share no proof step, and dropping rice_theorem leaves               *)
+(* AGI_impossible_via_computability untouched while collapsing         *)
+(* AGI_impossible_via_rice. *)
+Definition AGI_rice (D : AlgDomain) : Prop :=
+  forall (eps : R), eps >= 0 ->
+    exists (decider : (Data -> Answer) -> bool),
+      Implementable decider /\
+      (forall f, decider f = true <-> adequate_fn f D eps).
+
+(* HEADLINE THEOREM (Rice route). For every algorithmic domain D, no  *)
+(* such system exists. The proof is a one-line reduction to            *)
+(* frame_adequacy_undecidable: AGI_rice at eps = 0 demands exactly    *)
+(* the implementable decider that Rice forbids. *)
+Theorem AGI_impossible_via_rice :
+  forall (D : AlgDomain), ~ AGI_rice D.
+Proof.
+  intros D HAGI.
+  assert (Hge : 0 >= 0) by lra.
+  pose proof (HAGI 0 Hge) as Hexists.
+  pose proof (frame_adequacy_undecidable D 0 Hge) as Hno.
+  apply Hno. exact Hexists.
+Qed.
 

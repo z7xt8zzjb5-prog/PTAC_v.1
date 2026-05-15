@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GTAC — Argument Flow</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    max-width: 1200px;
+    margin: 2em auto;
+    padding: 1em 2em;
+    color: #1f2937;
+    line-height: 1.55;
+    background: #fafafa;
+  }
+  h1 { color: #111827; border-bottom: 2px solid #d1d5db; padding-bottom: 0.3em; }
+  h2 { color: #374151; margin-top: 2em; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.2em; }
+  .subtitle { color: #6b7280; font-style: italic; margin-top: -0.5em; }
+  .mermaid {
+    background: white;
+    padding: 2em 1em;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    overflow-x: auto;
+    text-align: center;
+  }
+  ol li { margin: 0.5em 0; }
+  ol { padding-left: 1.5em; }
+  strong { color: #111827; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+
+<h1>GTAC — Logical Flow of the Argument</h1>
+<p class="subtitle">An Inquiry into the Principles and Boundaries of Algorithmic Reason · Volume 1 (pars destruens) · M. M. Schlereth, 2026</p>
+
+<div class="mermaid">
+flowchart TD
+    classDef found fill:#fef3c7,stroke:#ca8a04,stroke-width:3px,color:#000
+    classDef path fill:#dbeafe,stroke:#1e40af,stroke-width:2px,color:#000
+    classDef converge fill:#fce7f3,stroke:#be185d,stroke-width:3px,color:#000
+    classDef impos fill:#fee2e2,stroke:#b91c1c,stroke-width:2px,color:#000
+    classDef concl fill:#111827,stroke:#000,stroke-width:4px,color:#fff
+    classDef fals fill:#fef9c3,stroke:#a16207,stroke-width:1px,stroke-dasharray:4,color:#000
+
+    M1["M1 — FOUNDATIONAL ASYMMETRY<br/>Model ≠ Modeled<br/><i>(Wittgenstein · Spencer-Brown)</i>"]:::found
+    M2["M2 — ALGORITHMIC SPECIALIZATION<br/>Frame ⊊ Real Domain<br/><i>for any tolerance ε &gt; 0</i>"]:::found
+
+    M1 --> M2
+
+    M3["M3 — COMPUTABILITY PATH<br/>━━━━━━━━━━━━<br/><b>RICE 1953</b><br/>Frame-adequacy is undecidable<br/>from inside the system"]:::path
+    M4["M4 — INFORMATION PATH<br/>━━━━━━━━━━━━<br/><b>SHANNON · PARETO</b><br/>H = 1/(α−1) diverges at α = 1<br/>reliable inference forbidden"]:::path
+    M5["M5 — COMPLEXITY PATH<br/>━━━━━━━━━━━━<br/><b>KOLMOGOROV · CHAITIN</b><br/>aspect-complexity unbounded<br/>against finite frame-capacity"]:::path
+
+    M2 --> M3
+    M2 --> M4
+    M2 --> M5
+
+    TRIANG["⊕ TRIANGULATION AT α = 1<br/>━━━━━━━━━━━━━━━━━━━━━━━<br/>The three vocabularies converge<br/>on one structural fact:<br/><i>the Empirical Gödel Boundary</i>"]:::converge
+
+    M3 --> TRIANG
+    M4 --> TRIANG
+    M5 --> TRIANG
+
+    TRI_CLOS["⊕ INFERENCE TRILEMMA + ALGORITHMIC CLOSURE (M7)<br/>━━━━━━━━━━━━━━━━━━━━━━━<br/>The Halting Bit must be paid somewhere:<br/>PayAtInput · PayAtOutput · RefuseToPay<br/><br/>And: ε = 0 is what algorithm <i>means</i><br/><i>(Church-Turing operationalised)</i>"]:::converge
+
+    TRIANG --> TRI_CLOS
+
+    M8["M8 — STRUCTURAL<br/>━━━━━━━━━<br/><b>AGI_impossible</b><br/>analytic core<br/>(no extra premise)"]:::impos
+    M9["M9 — CAPACITY-LEVEL<br/>━━━━━━━━━<br/><b>AGI_general_impossible</b><br/>+ Pareto-µ existence thesis"]:::impos
+    M10["M10 — CATEGORICAL<br/>━━━━━━━━━<br/><b>AGI_impossible_functorial</b><br/>+ Frame-Jump thesis<br/>(Newton → Einstein)"]:::impos
+    M11["M11 — THRESHOLD<br/>━━━━━━━━━<br/><b>AGI_majority_impossible</b><br/>+ Pareto-dominance<br/>(θ ≥ ½)"]:::impos
+
+    TRI_CLOS --> M8
+    TRI_CLOS --> M9
+    TRI_CLOS --> M10
+    TRI_CLOS --> M11
+
+    CONCL["AUTONOMOUS ALGORITHMIC AGI<br/>IS STRUCTURALLY IMPOSSIBLE<br/>━━━━━━━━━━━━━━━━━━━━━━<br/><i>Volume 1 — pars destruens</i>"]:::concl
+
+    M8 ==> CONCL
+    M9 ==> CONCL
+    M10 ==> CONCL
+    M11 ==> CONCL
+
+    F1["F1<br/>imported math fails<br/>(Rice / Shannon / Turing)"]:::fals
+    F2["F2<br/>AGI-relevant domains<br/>uniformly light-tailed"]:::fals
+    F3["F3<br/>autonomous frame<br/>transcendence documented"]:::fals
+
+    CONCL -.falsified if.-> F1
+    CONCL -.falsified if.-> F2
+    CONCL -.falsified if.-> F3
+</div>
+
+<h2>Reading the diagram as a story</h2>
+<ol>
+<li><strong>Setup</strong> (M1 → M2). The framework starts from the Wittgensteinian observation that any model is poorer than what it models, and specialises it: an algorithmic frame can never exhaust a real-world consequential domain at any tolerance.</li>
+
+<li><strong>Three vocabularies branch out</strong> (M3, M4, M5). The same structural fact gets re-stated in three classical mathematical languages — <b>Rice</b> (computability), <b>Shannon-Pareto</b> (information), <b>Kolmogorov-Chaitin</b> (complexity).</li>
+
+<li><strong>The three vocabularies converge at α = 1</strong>. This is the <i>triangulation</i>: each path independently identifies the same boundary. Rice gives undecidability, Shannon gives entropy divergence, Kolmogorov gives unbounded complexity — but all three pin α = 1 as the structural wall.</li>
+
+<li><strong>The wall gets sharpened by the Inference Trilemma + Algorithmic Closure</strong>. Frame-adequacy is a 1-bit decision; the bit must be paid somewhere (the Trilemma); and to be an algorithm at all means ε = 0 (Church-Turing). Together these identify exactly where in the (δ, ε) parameter space algorithmic systems must sit.</li>
+
+<li><strong>Four impossibility theorems fall out</strong>. M8 is the analytic core (no empirical input). M9, M10, M11 add a single named empirical hypothesis each — and each independently re-derives the impossibility from a different angle.</li>
+
+<li><strong>All four converge on the conclusion</strong>: autonomous algorithmic AGI is structurally impossible.</li>
+
+<li><strong>Three falsification routes exit the conclusion</strong>. The argument is Popperian: F1 (the imported math is wrong), F2 (the empirical Pareto-µ is wrong), F3 (a documented case of autonomous frame transcendence). Anyone defending AGI-possibility must travel one of these three exits.</li>
+</ol>
+
+<script>
+mermaid.initialize({
+  startOnLoad: true,
+  theme: 'default',
+  flowchart: {
+    curve: 'basis',
+    padding: 20,
+    nodeSpacing: 60,
+    rankSpacing: 80
+  }
+});
+</script>
+
+</body>
+</html>

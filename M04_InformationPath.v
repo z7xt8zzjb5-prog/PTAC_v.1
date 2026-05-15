@@ -1,7 +1,7 @@
 (* ================================================================== *)
 (* MODULE 4: The Information Path                                      *)
 (*                                                                     *)
-(* General Theory of Algorithmic Cognition                             *)
+(* Prolegomena to a Theory of Algorithmic Cognition I                             *)
 (* M. M. Schlereth, 2026                                               *)
 (*                                                                     *)
 (* The cognitive entropy function H(alpha) = 1/(alpha - 1) diverges   *)
@@ -15,11 +15,11 @@
 (*                                                                     *)
 (* The Shannon-specific derivation of why the boundary is exactly at  *)
 (* alpha = 1 (rather than another value) belongs to Module 6          *)
-(* (Convergence), where the algorithmic deformation places the        *)
+(* (M06_Convergence), where the algorithmic deformation places the        *)
 (* Halting Bit at the input boundary alpha = 1.                       *)
 (* ================================================================== *)
 
-Require Import FoundationalAsymmetry.
+Require Import M01_FoundationalAsymmetry.
 Require Import Coq.Reals.Reals.
 Require Import Coq.micromega.Lra.
 Open Scope R_scope.
@@ -288,3 +288,68 @@ Qed.
 (* above is stronger (failure regime, not just limiting boundary)   *)
 (* and uses only the trivial side condition shannon_capacity_pos    *)
 (* rather than a contestable structural identification.              *)
+
+(* ------------------------------------------------------------------ *)
+(* AGI-impossibility via the Information Path (the Shannon route)     *)
+(* ------------------------------------------------------------------ *)
+
+(* AGI in the Shannon-coverage sense: the model handles every input  *)
+(* alpha above the boundary alpha = 1 within its Shannon capacity —  *)
+(* i.e. for every alpha > 1, the cognitive load H_required alpha is *)
+(* at most the model's capacity. This is the abstract counterpart   *)
+(* of M9's empirical M09_AGI_general (which restricts to is_human_       *)
+(* relevant alpha); the Shannon-route result here drops that         *)
+(* empirical restriction and shows that even the unrestricted        *)
+(* Shannon-coverage demand fails for every model with finite          *)
+(* capacity. *)
+Definition AGI_shannon (omega : Model) : Prop :=
+  forall (alpha : R),
+    1 < alpha -> H_required alpha <= shannon_capacity omega.
+
+(* HEADLINE THEOREM (Shannon route). No model satisfies AGI_shannon.  *)
+(* The proof composes shannon_capacity_pos (every model has positive *)
+(* capacity) with capacity_breaks_before_boundary (alpha in the open *)
+(* interval (1, 1 + 1/C) yields H > C). The witness alpha is             *)
+(* alpha := 1 + 1/(2 * shannon_capacity omega), which is strictly    *)
+(* between 1 and 1 + 1/(shannon_capacity omega), hence in the failure*)
+(* regime by capacity_breaks_before_boundary; AGI_shannon demands    *)
+(* H_required alpha <= shannon_capacity omega on the same alpha,     *)
+(* contradiction.                                                      *)
+(*                                                                     *)
+(* This theorem establishes AGI-impossibility purely through the     *)
+(* Information Path, without recourse to Rice (M3), Kolmogorov (M5), *)
+(* or the (delta, rho_eps)-parametrisation (M7/M8). Together with    *)
+(* the Rice-route (M8 AGI_impossible) and the Kolmogorov-route       *)
+(* (AGI_impossible_via_kolmogorov in M5), the triangulation is       *)
+(* symmetrically inhabited: each of the three independent strands    *)
+(* carries its own headline AGI-impossibility result through a       *)
+(* different mathematical language, each measuring the same M0 gap   *)
+(* between unbounded valid manifold and finite frame capacity. *)
+Theorem AGI_impossible_via_shannon :
+  forall (omega : Model), ~ AGI_shannon omega.
+Proof.
+  intros omega HAGI.
+  pose proof (shannon_capacity_pos omega) as HC.
+  remember (shannon_capacity omega) as C eqn:HCeq.
+  pose proof (HAGI (1 + 1 / (shannon_capacity omega))) as _.
+  (* Use the existing every_model_has_failure_regime witness         *)
+  (* alpha := 1 + 1/(2 * shannon_capacity omega) — strictly inside    *)
+  (* the failure interval (1, 1 + 1/C). *)
+  pose proof (HAGI (1 + 1 / (2 * shannon_capacity omega))) as Hcov.
+  pose proof (every_model_has_failure_regime
+                omega (1 + 1 / (2 * shannon_capacity omega))) as Hfail.
+  assert (Hquot_pos : 1 / (2 * shannon_capacity omega) > 0).
+  { apply Rdiv_lt_0_compat; lra. }
+  assert (Hquot_lt : 1 / (2 * shannon_capacity omega)
+                     < 1 / shannon_capacity omega).
+  { unfold Rdiv. rewrite !Rmult_1_l.
+    apply Rinv_lt_contravar.
+    - apply Rmult_lt_0_compat; lra.
+    - lra. }
+  assert (Halpha_lo : 1 < 1 + 1 / (2 * shannon_capacity omega)) by lra.
+  assert (Halpha_hi : 1 + 1 / (2 * shannon_capacity omega)
+                     < 1 + 1 / shannon_capacity omega) by lra.
+  specialize (Hfail Halpha_lo Halpha_hi).
+  specialize (Hcov Halpha_lo).
+  lra.
+Qed.

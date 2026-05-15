@@ -1,7 +1,7 @@
 (* ================================================================== *)
 (* MODULE 2: The Algorithmic Specialization                            *)
 (*                                                                     *)
-(* General Theory of Algorithmic Cognition                             *)
+(* Prolegomena to a Theory of Algorithmic Cognition I                             *)
 (* M. M. Schlereth, 2026                                               *)
 (*                                                                     *)
 (* The foundational asymmetry of M1, specialized to the algorithmic   *)
@@ -26,20 +26,65 @@
 (* therefore carries no nontriviality hypothesis.                      *)
 (* ================================================================== *)
 
-Require Import FoundationalAsymmetry.
+Require Import M01_FoundationalAsymmetry.
 Require Import Coq.Reals.Reals.
 Require Import Coq.Logic.Classical_Pred_Type.
 Require Import Coq.Logic.Classical_Prop.
 Require Import Coq.micromega.Lra.
 Open Scope R_scope.
 
-(* PARAMETER CLASS: Primitive type — instantiated by the user of the framework. *)
+(* ------------------------------------------------------------------ *)
+(* SCOPE NOTE — the (Σ, R) definition and its Coq operationalisation. *)
+(*                                                                     *)
+(* ICB I §1.3 and ICB II Definition 2.1 give the canonical definition *)
+(* of an algorithmic system as a tuple                                  *)
+(*                                                                     *)
+(*     Ω = (Σ, R)                                                       *)
+(*                                                                     *)
+(* where Σ is a finite set of representational primitives and R is a  *)
+(* finite set of computable composition rules. ICB III Definition 1   *)
+(* extends this to the Probabilistic Bounded Semantic System          *)
+(*                                                                     *)
+(*     Ω = (Σ, R, P, π, B).                                             *)
+(*                                                                     *)
+(* The Coq formalisation does not bundle these as a single tuple;     *)
+(* instead it operationalises the components one abstraction layer    *)
+(* higher, distributed across modules:                                  *)
+(*                                                                     *)
+(*   Σ (primitives)        ↔ Modeled, Aspect (M1) and                  *)
+(*                            Data, Answer, Intermediate (M2 above).   *)
+(*   R (composition rules) ↔ the Frame record below                    *)
+(*                            { pattern : Data → Intermediate;         *)
+(*                              inference : Intermediate → Answer }    *)
+(*                            and apply_frame : Frame → Data → Answer. *)
+(*   P (parameter space)   ↔ implicit in the opaque ImplementableSystem*)
+(*                            predicate (M7).                           *)
+(*   π (policy)             ↔ apply_frame (M2).                         *)
+(*   B (resource bound)    ↔ ImplementableSystem on the parametric    *)
+(*                            (δ, ε)-axes (M7) with halting             *)
+(*                            corresponding to δ + ε = 1.               *)
+(*                                                                     *)
+(* The two views — the (Σ, R) tuple of the papers and the Frame-and-  *)
+(* parametric encoding here — refer to the same algorithmic systems   *)
+(* through the framework's cross-module structure: each component of  *)
+(* the tuple appears as a Coq-level construct, and the impossibility  *)
+(* arguments operate on the Frame/parametric level without unpacking  *)
+(* the constructive (Σ, R) decomposition. The paper's prose is the    *)
+(* canonical (Σ, R) reading; the Coq carries the structural argument  *)
+(* at the Frame level on which (Σ, R)-detail is not load-bearing.     *)
+(*                                                                     *)
+(* This documents an architectural choice, not an open item. A future *)
+(* V2 or P-BOSS-aligned refactor could introduce an explicit          *)
+(* AlgorithmicSystem record bundling Σ and R; in V1 the prose-Coq     *)
+(* correspondence is recorded here as a scope note rather than as a   *)
+(* bundled type.                                                        *)
+(* ------------------------------------------------------------------ *)
+
+(* PARAMETER CLASS: Primitive types — left opaque at this layer;       *)
+(* concrete instantiation is supplied by an importing module (see      *)
+(* Witness_Consistency.v for a witness instantiation).                          *)
 Parameter Data         : Type.
-
-(* PARAMETER CLASS: Primitive type — instantiated by the user of the framework. *)
 Parameter Answer       : Type.
-
-(* PARAMETER CLASS: Primitive type — instantiated by the user of the framework. *)
 Parameter Intermediate : Type.
 
 Record Frame : Type := mkFrame {
@@ -136,27 +181,34 @@ Proof.
     lra.
 Qed.
 
-Definition frame_as_model (omega : Frame) (D : AlgDomain) (eps : R)
-  : Model :=
-  mkModel
-    (alg_modeled D)
-    (fun a => contains_aspect omega D a eps)
-    (frame_asymmetry omega D eps).
+(* HISTORICAL NOTE — frame_as_model removed.                            *)
+(* In rc-versions through rc12 there was a definition frame_as_model    *)
+(* that bridged an algorithmic Frame + AlgDomain + tolerance into an    *)
+(* M1 Model record, used to derive icb_baseline via                     *)
+(* foundational_asymmetry. After the M0 refactor (single ontological    *)
+(* root in M00_OntologicalManifold) the bridge becomes redundant: M2's       *)
+(* frame_asymmetry already gives the same content directly without      *)
+(* repackaging through Model. The proofs of icb_baseline and             *)
+(* icb_baseline_strong are now expressed against frame_asymmetry         *)
+(* directly. The frame_as_model packaging would require importing M0     *)
+(* primitives (FrameOfAccess, AspectSpace) into M2 and constructing      *)
+(* them on demand, which adds friction without theorem content. M0       *)
+(* and M1 carry the bridge philosophically (every algorithmic Frame is   *)
+(* a concrete instance of a finite FrameOfAccess), the Coq does not      *)
+(* need to mechanise the conversion at this layer. *)
 
 (* The ICB-Baseline: every Frame leaves at least one datum in its    *)
 (* error set, for any tolerance eps. This holds unconditionally.     *)
 (* frame_asymmetry guarantees a missing aspect of the modeled domain;*)
 (* the classical not_all_ex_not move extracts a witness datum at      *)
-(* which the loss exceeds eps. No assumption on eps's sign or on     *)
+(* which the loss exceeds eps. No assumption on eps sign or on        *)
 (* richness of the domain is required at this level. *)
 Theorem icb_baseline :
   forall (omega : Frame) (D : AlgDomain) (eps : R),
     exists d : Data, error_set omega D eps d.
 Proof.
   intros omega D eps.
-  destruct (foundational_asymmetry (frame_as_model omega D eps))
-    as [a [Hin Hnot]].
-  unfold frame_as_model in Hnot. simpl in Hnot.
+  destruct (frame_asymmetry omega D eps) as [a [_ Hnot]].
   unfold contains_aspect in Hnot.
   apply not_all_ex_not in Hnot.
   destruct Hnot as [d Hd].
@@ -183,9 +235,7 @@ Theorem icb_baseline_strong :
       error_set omega D eps d.
 Proof.
   intros omega D eps.
-  destruct (foundational_asymmetry (frame_as_model omega D eps))
-    as [a [Hin Hnot]].
-  unfold frame_as_model in Hin, Hnot. simpl in Hin, Hnot.
+  destruct (frame_asymmetry omega D eps) as [a [Hin Hnot]].
   unfold contains_aspect in Hnot.
   apply not_all_ex_not in Hnot.
   destruct Hnot as [d Hd].

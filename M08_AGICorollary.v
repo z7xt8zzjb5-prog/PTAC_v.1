@@ -1,7 +1,7 @@
 (* ================================================================== *)
 (* MODULE 8: The AGI Corollary                                         *)
 (*                                                                     *)
-(* General Theory of Algorithmic Cognition                             *)
+(* Prolegomena to a Theory of Algorithmic Cognition I                             *)
 (* M. M. Schlereth, 2026                                               *)
 (*                                                                     *)
 (* The headline claim of the framework, formalized as a Coq theorem:  *)
@@ -12,10 +12,10 @@
 (* axioms. The argument:                                                *)
 (*                                                                     *)
 (*   (1) Algorithmic Closure (M7): any implementable halting system   *)
-(*       has epsilon = 0.                                               *)
+(*       has rho_eps = 0.                                               *)
 (*                                                                     *)
 (*   (2) Trilemma + halting_implies_pays_param: under discreteness     *)
-(*       and conservation, any halting system has delta + epsilon = 1. *)
+(*       and conservation, any halting system has delta + rho_eps = 1. *)
 (*       Combined with (1): such a system has delta = 1.                *)
 (*                                                                     *)
 (*   (3) Openness — admitting all perceivable inputs — corresponds at *)
@@ -33,12 +33,12 @@
 (* adequacy) and 4 (Shannon failure regime is unavoidable).           *)
 (* ================================================================== *)
 
-Require Import FoundationalAsymmetry.
-Require Import AlgorithmicSpecialization.
-Require Import ComputabilityPath.
-Require Import InformationPath.
-Require Import InferenceTrilemma.
-Require Import AlgorithmicClosure.
+Require Import M01_FoundationalAsymmetry.
+Require Import M02_AlgorithmicSpecialization.
+Require Import M03_ComputabilityPath.
+Require Import M04_InformationPath.
+Require Import M05c_InferenceTrilemma.
+Require Import M07_AlgorithmicClosure.
 Require Import Coq.Reals.Reals.
 Require Import Coq.micromega.Lra.
 Open Scope R_scope.
@@ -51,7 +51,7 @@ Open Scope R_scope.
 (*                                                                     *)
 (* Openness in the intuitive sense — the system admits all perceivable*)
 (* inputs and produces reliable outputs on them — is bridged to the   *)
-(* parametric (delta, epsilon) framework by the operationalisation:    *)
+(* parametric (delta, rho_eps) framework by the operationalisation:    *)
 (*                                                                     *)
 (*   openness corresponds to delta = 0 (no input-space truncation at  *)
 (*   the algorithmic boundary alpha = 1).                                *)
@@ -79,10 +79,10 @@ Definition openness (delta : R) : Prop := delta = 0.
 (* Openness. The system truncates its input space at the boundary     *)
 (* alpha = 1; inputs with alpha <= 1 are excluded.                     *)
 Theorem algorithmic_sacrifices_openness :
-  forall (delta epsilon : R),
-    discrete delta -> discrete epsilon -> conserved delta epsilon ->
-    ImplementableSystem delta epsilon ->
-    delta + epsilon <> 0 ->
+  forall (delta rho_eps : R),
+    discrete delta -> discrete rho_eps -> conserved delta rho_eps ->
+    ImplementableSystem delta rho_eps ->
+    delta + rho_eps <> 0 ->
     ~ openness delta.
 Proof.
   intros d e Hd He Hc Himp Hne Hopen.
@@ -101,24 +101,24 @@ Qed.
 (* coordinated swarm of algorithmic agents, and which is also general *)
 (* in the sense of admitting all inputs without truncation. This is   *)
 (* the standard reading of autonomous algorithmic AGI.                 *)
-Definition AGI_claim (delta epsilon : R) : Prop :=
+Definition AGI_claim (delta rho_eps : R) : Prop :=
   discrete delta /\
-  discrete epsilon /\
-  conserved delta epsilon /\
-  ImplementableSystem delta epsilon /\
-  delta + epsilon <> 0 /\
+  discrete rho_eps /\
+  conserved delta rho_eps /\
+  ImplementableSystem delta rho_eps /\
+  delta + rho_eps <> 0 /\
   openness delta.
 
 (* ------------------------------------------------------------------ *)
 (* The Headline Theorem: AGI is structurally impossible                *)
 (* ------------------------------------------------------------------ *)
 
-(* No (delta, epsilon) pair satisfies AGI_claim. The conjunction is   *)
-(* inconsistent: Algorithmic Closure forces epsilon = 0, the Halting *)
-(* Bit forces delta + epsilon = 1, hence delta = 1, contradicting    *)
+(* No (delta, rho_eps) pair satisfies AGI_claim. The conjunction is   *)
+(* inconsistent: Algorithmic Closure forces rho_eps = 0, the Halting *)
+(* Bit forces delta + rho_eps = 1, hence delta = 1, contradicting    *)
 (* Openness's requirement delta = 0.                                   *)
 Theorem AGI_impossible :
-  forall (delta epsilon : R), ~ AGI_claim delta epsilon.
+  forall (delta rho_eps : R), ~ AGI_claim delta rho_eps.
 Proof.
   intros d e [Hd [He [Hc [Himp [Hne Hopen]]]]].
   exact (algorithmic_sacrifices_openness d e Hd He Hc Himp Hne Hopen).
@@ -140,9 +140,9 @@ Qed.
 (* fully — as a program code (with code_of_frame : Frame -> Program), *)
 (* the theorem blocks an internal adequacy decider for the system's   *)
 (* own frame. The fully explicit self-diagnosis theorem (with         *)
-(* program-code layer) requires the V2 / CSI_Architecture material    *)
-(* (Open Item #5 in HANDOVER); in V1 the Rice-uniformity result here  *)
-(* is what the Implementable-guard delivers, and it suffices for the  *)
+(* program-code layer) requires the V2 / CSI_Architecture material;   *)
+(* in V1 the Rice-uniformity result here is what the Implementable-   *)
+(* guard delivers, and it suffices for the                              *)
 (* AGI-impossibility argument because any system-internal adequacy    *)
 (* check is a special case of the universal quantification over f.    *)
 (*                                                                     *)
@@ -156,7 +156,7 @@ Theorem no_uniform_adequacy_decider :
   forall (D : AlgDomain) (eps : R),
     eps >= 0 ->
     ~ exists (decider : (Data -> Answer) -> bool),
-      ComputabilityPath.Implementable decider /\
+      M03_ComputabilityPath.Implementable decider /\
       (forall f, decider f = true <-> adequate_fn f D eps).
 Proof.
   exact frame_adequacy_undecidable.
@@ -189,7 +189,7 @@ Qed.
 (*                                                                     *)
 (* In Coq:                                                              *)
 (*                                                                     *)
-(*   AGI_impossible : forall delta epsilon, ~ AGI_claim delta epsilon. *)
+(*   AGI_impossible : forall delta rho_eps, ~ AGI_claim delta rho_eps. *)
 (*                                                                     *)
 (* The unpacking:                                                       *)
 (*                                                                     *)
@@ -198,7 +198,7 @@ Qed.
 (*                           composition.                                *)
 (*                                                                     *)
 (*   - algorithmic         : implementable halting, hence by Church-   *)
-(*                           Turing has epsilon = 0.                    *)
+(*                           Turing has rho_eps = 0.                    *)
 (*                                                                     *)
 (*   - general intelligence: claims Openness (delta = 0).               *)
 (*                                                                     *)

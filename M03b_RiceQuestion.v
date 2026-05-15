@@ -1,7 +1,7 @@
 (* ================================================================== *)
 (* MODULE: The Rice Question Theorem (ICB IV §5.3)                     *)
 (*                                                                     *)
-(* General Theory of Algorithmic Cognition                             *)
+(* Prolegomena to a Theory of Algorithmic Cognition I                             *)
 (* M. M. Schlereth, 2026                                               *)
 (*                                                                     *)
 (* This module reframes the impossibility argument of Modules 3 and    *)
@@ -13,22 +13,22 @@
 (*     no implementable decider for the predicate: is the input        *)
 (*     representable within the system's current frame?                 *)
 (*                                                                     *)
-(*   - exits_exhaustive_param (InferenceTrilemma):                     *)
-(*     three (delta, epsilon) pairs satisfy discreteness +              *)
+(*   - exits_exhaustive_param (M05c_InferenceTrilemma):                     *)
+(*     three (delta, rho_eps) pairs satisfy discreteness +              *)
 (*     conservation.                                                    *)
 (*                                                                     *)
-(*   - halting_implies_pays_param (InferenceTrilemma):                 *)
+(*   - halting_implies_pays_param (M05c_InferenceTrilemma):                 *)
 (*     under halting, only two of the three remain stable.              *)
 (*                                                                     *)
 (* The framework content of ICB IV §5.3: the irreducible cost of the  *)
 (* Rice Question cannot be eliminated, only placed. Any halting        *)
 (* bounded system commits to PayAtInput (delta = 1, truncation) or    *)
-(* PayAtOutput (epsilon = 1, residue). The (0,0) RefuseToPay case is  *)
+(* PayAtOutput (rho_eps = 1, residue). The (0,0) RefuseToPay case is  *)
 (* sacrifice of the Halting guarantee itself.                           *)
 (* ================================================================== *)
 
-Require Import ComputabilityPath.
-Require Import InferenceTrilemma.
+Require Import M03_ComputabilityPath.
+Require Import M05c_InferenceTrilemma.
 Require Import Coq.Reals.Reals.
 Require Import Coq.micromega.Lra.
 Open Scope R_scope.
@@ -43,7 +43,7 @@ Open Scope R_scope.
 (* for the input? Module 3's frame_adequacy_undecidable establishes    *)
 (* that no implementable decider answers this from within. We import  *)
 (* that theorem unchanged; the contribution of this module is the     *)
-(* structural consequence at the level of the (delta, epsilon)        *)
+(* structural consequence at the level of the (delta, rho_eps)        *)
 (* parametrization. *)
 
 (* ------------------------------------------------------------------ *)
@@ -51,17 +51,17 @@ Open Scope R_scope.
 (* ------------------------------------------------------------------ *)
 
 (* Composing exits_exhaustive_param and halting_implies_pays_param:  *)
-(* any (delta, epsilon) pair satisfying the framework's structural   *)
+(* any (delta, rho_eps) pair satisfying the framework's structural   *)
 (* premises (discreteness, conservation) and corresponding to a       *)
 (* halting system is one of exactly two named resolutions. This is   *)
 (* the parametric form of ICB IV §5.3 / §6.2: the Rice Question's    *)
 (* irreducible cost lands either at the input boundary or the output *)
 (* boundary; refusal to pay is not a stable resolution under halting. *)
 Theorem rice_question_two_resolutions :
-  forall (delta epsilon : R),
-    discrete delta -> discrete epsilon -> conserved delta epsilon ->
-    delta + epsilon <> 0 ->
-    (delta = 1 /\ epsilon = 0) \/ (delta = 0 /\ epsilon = 1).
+  forall (delta rho_eps : R),
+    discrete delta -> discrete rho_eps -> conserved delta rho_eps ->
+    delta + rho_eps <> 0 ->
+    (delta = 1 /\ rho_eps = 0) \/ (delta = 0 /\ rho_eps = 1).
 Proof.
   intros d e Hd He Hc Hne.
   destruct (exits_exhaustive_param d e Hd He Hc) as [HPI | [HPO | HRTP]].
@@ -76,7 +76,7 @@ Qed.
 (* PayAtOutput. *)
 Theorem rice_question_two_resolutions_inductive :
   forall m, m = PayAtInput \/ m = PayAtOutput \/ m = RefuseToPay ->
-            delta_of m + epsilon_of m <> 0 ->
+            delta_of m + rho_eps_of m <> 0 ->
             m = PayAtInput \/ m = PayAtOutput.
 Proof.
   intros m Hexh Hne.
@@ -95,7 +95,7 @@ Qed.
 (*                                                                     *)
 (*   (i)   Rice-undecidability of frame adequacy from within           *)
 (*         (Module 3, frame_adequacy_undecidable)                       *)
-(*   (ii)  the three-pair structure of valid (delta, epsilon)          *)
+(*   (ii)  the three-pair structure of valid (delta, rho_eps)          *)
 (*         resolutions (Trilemma, exits_exhaustive_param)               *)
 (*   (iii) the collapse to two pairs under halting                      *)
 (*         (Trilemma, halting_implies_pays_param)                       *)

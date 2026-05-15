@@ -1,7 +1,7 @@
 (* ================================================================== *)
-(* MODULE 6: Convergence — the Algorithmic Deformation                *)
+(* MODULE 6: M06_Convergence — the Algorithmic Deformation                *)
 (*                                                                     *)
-(* General Theory of Algorithmic Cognition                             *)
+(* Prolegomena to a Theory of Algorithmic Cognition I                             *)
 (* M. M. Schlereth, 2026                                               *)
 (*                                                                     *)
 (* The minimal normal-form derivation of ICB, restricted to the       *)
@@ -29,7 +29,7 @@
 (* sequel and belongs to its own module.                               *)
 (* ================================================================== *)
 
-Require Import InferenceTrilemma.
+Require Import M05c_InferenceTrilemma.
 Require Import Coq.Reals.Reals.
 Require Import Coq.micromega.Lra.
 Open Scope R_scope.
@@ -105,7 +105,7 @@ Qed.
 (* is not proved here. That stronger claim belongs                   *)
 (* to a normal-form derivation that simultaneously generates the     *)
 (* unit hyperbola and the algorithmic deformation from a single       *)
-(* conservation law delta + epsilon = 1, and shows the three          *)
+(* conservation law delta + rho_eps = 1, and shows the three          *)
 (* expressions referring to one and the same mathematical object.     *)
 (* Such a derivation is deferred to Volume 2 (CSI_Architecture).      *)
 (*                                                                     *)

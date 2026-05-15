@@ -1,7 +1,7 @@
 (* ================================================================== *)
 (* MODULE 5: The Complexity Path                                       *)
 (*                                                                     *)
-(* General Theory of Algorithmic Cognition                             *)
+(* Prolegomena to a Theory of Algorithmic Cognition I                             *)
 (* M. M. Schlereth, 2026                                               *)
 (*                                                                     *)
 (* Three structurally distinct results, all rooted in Module 1:       *)
@@ -39,23 +39,44 @@
 (* foundational asymmetry. *)
 (* ================================================================== *)
 
-Require Import FoundationalAsymmetry.
+Require Import M01_FoundationalAsymmetry.
 Require Import Arith.
+Require Import Lia.
+Require Import Coq.Reals.Reals.
+Require Import Coq.micromega.Lra.
+Open Scope R_scope.
 
 (* ------------------------------------------------------------------ *)
 (* Kolmogorov complexity and representational capacity                 *)
 (* ------------------------------------------------------------------ *)
 
-(* PARAMETER CLASS: Opaque function — Kolmogorov complexity of an aspect    *)
-(* (length of the shortest description that produces it). K is itself        *)
-(* uncomputable (a corollary of Chaitin), so it is introduced as a parameter *)
-(* rather than a definable function.                                          *)
-Parameter K : Aspect -> nat.
+(* BIT-COHERENCE NOTE. K and capacity are R-valued (in bits) so that  *)
+(* the complexity-side magnitudes share the Shannon scale of M4       *)
+(* (H_required, shannon_capacity). This makes the Goedel-asymptote   *)
+(* convergence — K diverging synchronously with H at alpha = 1 —      *)
+(* expressible as a single Coq theorem (see M16_GodelAsymptote.v). The    *)
+(* asymptotic identification E[K(X)] = H(X) + O(log H(X)) is Brudno   *)
+(* (1983); it is brought in as an axiom in M16_GodelAsymptote.v, not as  *)
+(* a derivation here.                                                  *)
 
-(* PARAMETER CLASS: Opaque function — representational capacity of a model  *)
-(* (the largest complexity the model can describe internally), bounded by    *)
-(* the model's own size.                                                      *)
-Parameter capacity : Model -> nat.
+(* PARAMETER CLASS: Opaque function — Kolmogorov complexity of an aspect    *)
+(* in bits (length of the shortest program that produces it on a fixed UTM). *)
+(* K is itself uncomputable (Chaitin), so it is introduced as a parameter   *)
+(* rather than a definable function. Codomain R, not nat, to share the      *)
+(* Shannon bit scale.                                                         *)
+Parameter K : Aspect -> R.
+
+(* AXIOM CLASS: Trivial side condition — Kolmogorov complexity is non-negative *)
+(* (a program length cannot be negative).                                       *)
+Axiom K_nonneg : forall a : Aspect, K a >= 0.
+
+(* PARAMETER CLASS: Opaque function — representational capacity of a model    *)
+(* in bits (the largest complexity the model can describe internally), bounded *)
+(* by the model's own size. R-valued for bit-scale coherence with M4.          *)
+Parameter capacity : Model -> R.
+
+(* AXIOM CLASS: Trivial side condition — capacity is non-negative. *)
+Axiom capacity_nonneg : forall omega : Model, capacity omega >= 0.
 
 (* ------------------------------------------------------------------ *)
 (* Kolmogorov pigeonhole side condition                                *)
@@ -91,12 +112,12 @@ Parameter capacity : Model -> nat.
 (* Aspect is at least countably infinite, reflecting the unboundedness of   *)
 (* cognitive aspect-space; finite-Aspect instantiations are out of scope.   *)
 Axiom kolmogorov_complexity_unbounded :
-  forall (n : nat),
-    exists (a : Aspect), K a > n.
+  forall (B : R),
+    exists (a : Aspect), K a > B.
 
 (* Direct corollary: every model has aspects whose complexity        *)
 (* exceeds its capacity. This is purely a consequence of capacity   *)
-(* being a fixed natural number and K being unbounded. Note: this   *)
+(* being finite (R-valued) and K being unbounded. Note: this        *)
 (* does NOT claim the high-complexity aspects are missing from the  *)
 (* model. That would require the dropped bridge axiom. *)
 Theorem every_model_has_high_complexity_aspect :
@@ -149,7 +170,7 @@ Qed.
 (* algorithmically determine a property whose answer would tell it   *)
 (* something about its own representational sufficiency. The         *)
 (* structural identity of these two assertions is what Module 6     *)
-(* (Convergence) makes explicit.                                      *)
+(* (M06_Convergence) makes explicit.                                      *)
 (*                                                                     *)
 (* Implementability guard: the axiom restricts the class of decider  *)
 (* it negates to those that are Implementable — i.e. realisable as a *)
@@ -209,4 +230,47 @@ Proof.
   - apply every_model_has_missing_aspect.
   - apply every_model_has_high_complexity_aspect.
   - apply chaitin_self_blindness.
+Qed.
+
+(* ------------------------------------------------------------------ *)
+(* AGI-impossibility via the Complexity Path (the Kolmogorov route)   *)
+(* ------------------------------------------------------------------ *)
+
+(* AGI in the complexity-coverage sense: the model's representational *)
+(* capacity is sufficient to describe every aspect of its modeled    *)
+(* domain — i.e. for every aspect a, K a is at most the capacity of  *)
+(* the model. This is the structural counterpart of M9's Shannon-     *)
+(* coverage and M8's parametric AGI_claim, but measured by Kolmogorov *)
+(* complexity rather than Shannon capacity or (delta, rho_eps).       *)
+(*                                                                     *)
+(* The choice of inequality is the strict complexity-coverage demand: *)
+(* the model can compress every aspect to within its own capacity     *)
+(* budget. If even one aspect has K above capacity, the model has     *)
+(* aspects it cannot internally describe. *)
+Definition AGI_kolmogorov (omega : Model) : Prop :=
+  forall (a : Aspect), K a <= capacity omega.
+
+(* HEADLINE THEOREM (Kolmogorov route). No model satisfies            *)
+(* AGI_kolmogorov. The proof is a one-liner: kolmogorov_complexity_   *)
+(* unbounded supplies an aspect with K above any finite bound, in    *)
+(* particular above the model's capacity; AGI_kolmogorov demands the *)
+(* opposite on the same aspect. The composition with M0 is direct —  *)
+(* unbounded valid manifold + finite frame capacity = aspects beyond *)
+(* the frame, measured in Kolmogorov bits.                             *)
+(*                                                                     *)
+(* This theorem establishes the AGI-impossibility argument purely     *)
+(* through the Complexity Path, without recourse to Rice (M3),        *)
+(* Shannon (M4), or the (delta, rho_eps)-parametrisation (M7/M8).    *)
+(* Together with the Rice-route (M8 AGI_impossible) and the Shannon-  *)
+(* route (every_model_has_failure_regime in M4 plus parametric        *)
+(* coverage), the triangulation is symmetrically inhabited: each of   *)
+(* the three independent strands carries its own headline AGI-        *)
+(* impossibility result through a different mathematical language. *)
+Theorem AGI_impossible_via_kolmogorov :
+  forall (omega : Model), ~ AGI_kolmogorov omega.
+Proof.
+  intros omega HAGI.
+  destruct (every_model_has_high_complexity_aspect omega) as [a Hgt].
+  pose proof (HAGI a) as Hle.
+  lra.
 Qed.

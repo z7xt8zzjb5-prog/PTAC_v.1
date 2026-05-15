@@ -1,7 +1,7 @@
 (* ================================================================== *)
 (* MODULE 11: Consequential Threshold and Pareto-Dominance Diagonal     *)
 (*                                                                     *)
-(* General Theory of Algorithmic Cognition                             *)
+(* Prolegomena to a Theory of Algorithmic Cognition I                             *)
 (* M. M. Schlereth, 2026                                               *)
 (*                                                                     *)
 (* The universal-coverage AGI definition in M9 (every human-relevant   *)
@@ -41,7 +41,8 @@
 (* strong is met by M9. The two routes close the strawman from both   *)
 (* sides.                                                                *)
 (*                                                                     *)
-(* RHETORICAL FORM — the Schlereth diagonalisation. The diagonal       *)
+(* RHETORICAL FORM — the DIaPR-Diagonalisation                          *)
+(* (Diagonalize a Predictable Reality). The diagonal                    *)
 (* itself is the rhetorically strongest form of the impossibility      *)
 (* argument. Instead of asserting Pareto-dominance and concluding      *)
 (* AGI-impossibility, ask what the world would have to look like      *)
@@ -71,9 +72,9 @@
 (* approach the Pareto singularity arbitrarily closely.                *)
 (* ================================================================== *)
 
-Require Import FoundationalAsymmetry.
-Require Import InformationPath.
-Require Import AGI_general.
+Require Import M01_FoundationalAsymmetry.
+Require Import M04_InformationPath.
+Require Import M09_AGI_general.
 Require Import Coq.Reals.Reals.
 Require Import Coq.micromega.Lra.
 Open Scope R_scope.
@@ -211,7 +212,7 @@ Definition pareto_dominance_thesis : Prop :=
    with the dominance hypothesis (failure_share > 1/2): for theta >= 1/2,
    1 - theta <= 1/2, contradicting the dominance bound.
 
-   This is the formal counterpart of the Schlereth claim: AGI as
+   This is the formal counterpart of the DIaPR claim: AGI as
    commonly understood — coverage of the majority of consequential
    human-relevant problems — is impossible in a heavy-tail world. *)
 Theorem AGI_majority_impossible_under_pareto_dominance :
@@ -292,11 +293,11 @@ Qed.
 (* a measure-theoretic count of failure-regime mass — only the per-   *)
 (* system existence of a failure-regime alpha (M9 form), or its        *)
 (* weighted dominance (this module's form). What this buys is a       *)
-(* shift of burden. GTAC does not dogmatically claim AGI is           *)
+(* shift of burden. PTAC does not dogmatically claim AGI is           *)
 (* impossible no matter what; it claims that for AGI to be possible,  *)
 (* the world's AGI-relevant domains would have to take a very         *)
 (* specific structural form — light-tailed and uniformly bounded away *)
-(* from the Pareto boundary. The empirical claim of GTAC is that the  *)
+(* from the Pareto boundary. The empirical claim of PTAC is that the  *)
 (* real-world AGI-relevant domains do not have this form.              *)
 (*                                                                     *)
 (* This turns the argument from proclamation into diagnostic test.    *)

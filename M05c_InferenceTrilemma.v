@@ -1,7 +1,7 @@
 (* ================================================================== *)
 (* MODULE: Inference Trilemma                                          *)
 (*                                                                     *)
-(* General Theory of Algorithmic Cognition                             *)
+(* Prolegomena to a Theory of Algorithmic Cognition I                             *)
 (* M. M. Schlereth, 2026                                               *)
 (*                                                                     *)
 (* Frame-adequacy is a binary question. By Rice (Module 3) it is      *)
@@ -11,14 +11,38 @@
 (*                                                                     *)
 (* The Halting Bit must be placed somewhere — at the input, at the   *)
 (* output, or refused entirely. There are exactly three structural   *)
-(* exits, parameterized by (delta, epsilon) with delta + epsilon in  *)
+(* exits, parameterized by (delta, rho_eps) with delta + rho_eps in  *)
 (* {0, 1}. The General Cognitive Equation                              *)
 (*                                                                     *)
-(*   H(alpha, delta, epsilon) = 1 / (alpha - delta) + epsilon         *)
+(*   H(alpha, delta, rho_eps) = 1 / (alpha - delta) + rho_eps         *)
 (*                                                                     *)
 (* yields the formula for cognitive entropy in each exit mode. The   *)
 (* three exits are exhaustive by the binary nature of the question  *)
 (* and the binary nature of the input/output interface.              *)
+(*                                                                     *)
+(* NOTATION — rho_eps vs. eps. The binary residue marker in this and  *)
+(* the downstream modules (M7 Algorithmic Closure, M8 AGI Corollary, *)
+(* M11 Consequential Threshold, M16 Goedel Asymptote) is named       *)
+(* rho_eps (paper notation: ρε). It is NOT the same symbol as the    *)
+(* continuous tolerance eps used in M2 (alg_asymmetry constructor    *)
+(* obligation), M3 (adequate_fn tolerance), and M4 (Sample           *)
+(* complexity). Both belong to the residue family — a remainder of   *)
+(* uncertainty — but they differ in a fundamental property:           *)
+(*                                                                     *)
+(*   - eps (tolerance, continuous, ≥ 0): a classical approximation   *)
+(*     threshold, treated "as if it were not there" — the standard   *)
+(*     epsilon-delta reading. Limit ε → 0 is the ideal case.         *)
+(*                                                                     *)
+(*   - rho_eps (Trilemma residue, binary, ∈ {0,1}): a structural,     *)
+(*     non-ignorable marker for the Rice-question commitment of a   *)
+(*     halting system. It cannot be made small by approximation;     *)
+(*     it is either 0 (no residue, PayAtInput truncation) or 1       *)
+(*     (residue present, PayAtOutput openness).                       *)
+(*                                                                     *)
+(* The two symbols live in disjoint quantifier contexts and are     *)
+(* never mixed in a single statement. Discrete and conserved         *)
+(* predicates apply to rho_eps only; eps in M2/M3/M4 always carries  *)
+(* eps ≥ 0 in its hypothesis.                                         *)
 (* ================================================================== *)
 
 Require Import Coq.Reals.Reals.
@@ -75,11 +99,11 @@ Definition halting_bit : R := 1.
 (* exhaustive by the binary nature of the input/output interface:   *)
 (* the bit is paid at one boundary, paid at the other, or refused. *)
 Inductive ExitMode : Type :=
-  | PayAtInput        (* delta = 1, epsilon = 0 : halts, truncates   *)
-  | PayAtOutput       (* delta = 0, epsilon = 1 : halts, stays open  *)
-  | RefuseToPay.      (* delta = 0, epsilon = 0 : does not halt      *)
+  | PayAtInput        (* delta = 1, rho_eps = 0 : halts, truncates   *)
+  | PayAtOutput       (* delta = 0, rho_eps = 1 : halts, stays open  *)
+  | RefuseToPay.      (* delta = 0, rho_eps = 0 : does not halt      *)
 
-(* The (delta, epsilon) parametrization of where the bit lands. *)
+(* The (delta, rho_eps) parametrization of where the bit lands. *)
 Definition delta_of (m : ExitMode) : R :=
   match m with
   | PayAtInput  => 1
@@ -87,7 +111,7 @@ Definition delta_of (m : ExitMode) : R :=
   | RefuseToPay => 0
   end.
 
-Definition epsilon_of (m : ExitMode) : R :=
+Definition rho_eps_of (m : ExitMode) : R :=
   match m with
   | PayAtInput  => 0
   | PayAtOutput => 1
@@ -95,23 +119,23 @@ Definition epsilon_of (m : ExitMode) : R :=
   end.
 
 (* ------------------------------------------------------------------ *)
-(* Conservation Law: delta + epsilon in {0, 1}                         *)
+(* Conservation Law: delta + rho_eps in {0, 1}                         *)
 (* ------------------------------------------------------------------ *)
 
-(* For each valid exit, the sum delta + epsilon is either 1 (the    *)
+(* For each valid exit, the sum delta + rho_eps is either 1 (the    *)
 (* Halting Bit was paid) or 0 (the bit was refused). No fractional  *)
 (* placement is possible — the bit is binary. *)
 Theorem conservation_law :
   forall (m : ExitMode),
-    delta_of m + epsilon_of m = 0 \/
-    delta_of m + epsilon_of m = 1.
+    delta_of m + rho_eps_of m = 0 \/
+    delta_of m + rho_eps_of m = 1.
 Proof.
   intros m. destruct m; simpl; [right | right | left]; lra.
 Qed.
 
-(* The exits that pay (i.e., halt) are exactly those with delta+epsilon=1. *)
+(* The exits that pay (i.e., halt) are exactly those with delta+rho_eps=1. *)
 Definition pays (m : ExitMode) : Prop :=
-  delta_of m + epsilon_of m = 1.
+  delta_of m + rho_eps_of m = 1.
 
 Theorem pays_iff_halts :
   forall m,
@@ -133,11 +157,11 @@ Qed.
 (* The cognitive load H, given the input regime alpha and the chosen *)
 (* exit, is the unit-hyperbola alpha*H = 1 deformed by one unit:     *)
 (*                                                                     *)
-(*   H = 1 / (alpha - delta) + epsilon                                *)
+(*   H = 1 / (alpha - delta) + rho_eps                                *)
 (*                                                                     *)
 (* The deformation is exactly the Halting Bit. *)
 Definition H_general (alpha : R) (m : ExitMode) : R :=
-  1 / (alpha - delta_of m) + epsilon_of m.
+  1 / (alpha - delta_of m) + rho_eps_of m.
 
 (* ------------------------------------------------------------------ *)
 (* The three exit formulas                                             *)
@@ -190,7 +214,7 @@ Qed.
 (* Exhaustiveness — derived from structural premises                   *)
 (* ------------------------------------------------------------------ *)
 
-(* The substantive version: any (delta, epsilon) pair satisfying the *)
+(* The substantive version: any (delta, rho_eps) pair satisfying the *)
 (* framework's discreteness and conservation premises must be one of *)
 (* three specific pairs. The premises encode the framework's actual *)
 (* commitments:                                                       *)
@@ -201,12 +225,12 @@ Qed.
 (*       discrete). There is no intermediate state between           *)
 (*       "truncates inputs" and "does not truncate inputs".          *)
 (*                                                                     *)
-(*   discrete epsilon  =  epsilon is 0 or 1                          *)
+(*   discrete rho_eps  =  rho_eps is 0 or 1                          *)
 (*       Same reason on the output side.                              *)
 (*                                                                     *)
-(*   conserved delta epsilon  =  delta + epsilon is 0 or 1            *)
+(*   conserved delta rho_eps  =  delta + rho_eps is 0 or 1            *)
 (*       Reason: the Halting Bit is one binary commitment. It is    *)
-(*       paid (delta + epsilon = 1) or refused (delta + epsilon = 0).*)
+(*       paid (delta + rho_eps = 1) or refused (delta + rho_eps = 0).*)
 (*       A pair summing to 2 (both deformations active) would be     *)
 (*       paying twice; a pair summing to 0.5 has no referent.         *)
 (*                                                                     *)
@@ -217,15 +241,15 @@ Qed.
 
 Definition discrete (x : R) : Prop := x = 0 \/ x = 1.
 
-Definition conserved (delta epsilon : R) : Prop :=
-  delta + epsilon = 0 \/ delta + epsilon = 1.
+Definition conserved (delta rho_eps : R) : Prop :=
+  delta + rho_eps = 0 \/ delta + rho_eps = 1.
 
 Theorem exits_exhaustive_param :
-  forall delta epsilon : R,
-    discrete delta -> discrete epsilon -> conserved delta epsilon ->
-    (delta = 1 /\ epsilon = 0) \/  (* PayAtInput *)
-    (delta = 0 /\ epsilon = 1) \/  (* PayAtOutput *)
-    (delta = 0 /\ epsilon = 0).    (* RefuseToPay *)
+  forall delta rho_eps : R,
+    discrete delta -> discrete rho_eps -> conserved delta rho_eps ->
+    (delta = 1 /\ rho_eps = 0) \/  (* PayAtInput *)
+    (delta = 0 /\ rho_eps = 1) \/  (* PayAtOutput *)
+    (delta = 0 /\ rho_eps = 0).    (* RefuseToPay *)
 Proof.
   intros d e Hd He Hc.
   destruct Hd as [Hd0 | Hd1]; destruct He as [He0 | He1]; subst.
@@ -242,8 +266,8 @@ Qed.
 Lemma exitmode_satisfies_premises :
   forall m,
     discrete (delta_of m) /\
-    discrete (epsilon_of m) /\
-    conserved (delta_of m) (epsilon_of m).
+    discrete (rho_eps_of m) /\
+    conserved (delta_of m) (rho_eps_of m).
 Proof.
   intros m. split; [|split].
   - destruct m; simpl; [right | left | left]; reflexivity.
@@ -255,19 +279,19 @@ Qed.
 (* ICB IV §6.2 sharpening: under halting, conservation collapses       *)
 (* ------------------------------------------------------------------ *)
 
-(* The conservation law admits delta + epsilon in {0, 1}. The (0, 0)  *)
+(* The conservation law admits delta + rho_eps in {0, 1}. The (0, 0)  *)
 (* case corresponds to RefuseToPay, the only exit that does not halt. *)
 (* Under the additional hypothesis that the system halts —             *)
 (* parametrically: the Halting Bit is paid somewhere, i.e. delta +     *)
-(* epsilon is non-zero — the conservation law sharpens to exactly      *)
-(* delta + epsilon = 1. This is the ICB IV §6.2 statement: any halting *)
+(* rho_eps is non-zero — the conservation law sharpens to exactly      *)
+(* delta + rho_eps = 1. This is the ICB IV §6.2 statement: any halting *)
 (* bounded system pays the Halting Bit, leaving exactly two stable     *)
 (* resolutions (PayAtInput and PayAtOutput). *)
 Theorem halting_implies_pays_param :
-  forall delta epsilon : R,
-    discrete delta -> discrete epsilon -> conserved delta epsilon ->
-    delta + epsilon <> 0 ->
-    delta + epsilon = 1.
+  forall delta rho_eps : R,
+    discrete delta -> discrete rho_eps -> conserved delta rho_eps ->
+    delta + rho_eps <> 0 ->
+    delta + rho_eps = 1.
 Proof.
   intros d e Hd He Hc Hne.
   destruct Hc as [Hc | Hc].
@@ -276,12 +300,12 @@ Proof.
 Qed.
 
 (* The inductive corollary: among the three named exits, the two       *)
-(* halting exits both satisfy delta + epsilon = 1. Equivalent to       *)
+(* halting exits both satisfy delta + rho_eps = 1. Equivalent to       *)
 (* pays_iff_halts in the forward direction, but stated as the          *)
 (* ICB IV §6.2 conservation form. *)
 Theorem halting_exits_pay :
   forall m, m = PayAtInput \/ m = PayAtOutput ->
-    delta_of m + epsilon_of m = 1.
+    delta_of m + rho_eps_of m = 1.
 Proof.
   intros m [H | H]; subst; simpl; lra.
 Qed.
@@ -291,7 +315,7 @@ Qed.
 (* ------------------------------------------------------------------ *)
 
 (* The PayAtInput formula H = 1/(alpha-1) is precisely the singular *)
-(* cognitive entropy term established analytically in ShannonPareto. *)
+(* cognitive entropy term established analytically in M04b_ShannonPareto. *)
 (* The Trilemma therefore tells us why this particular exit is the  *)
 (* "default" interpretation: it is the configuration in which the    *)
 (* system halts and produces a determinate output by truncating its *)

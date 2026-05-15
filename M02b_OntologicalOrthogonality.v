@@ -1,7 +1,7 @@
 (* ================================================================== *)
 (* MODULE: Ontological Orthogonality                                   *)
 (*                                                                     *)
-(* General Theory of Algorithmic Cognition                             *)
+(* Prolegomena to a Theory of Algorithmic Cognition I                             *)
 (* M. M. Schlereth, 2026                                               *)
 (*                                                                     *)
 (* Formalizes the structural core of                                   *)
@@ -31,8 +31,8 @@
 (* unavoidable under any reasonable measure-theoretic instantiation. *)
 (* ================================================================== *)
 
-Require Import FoundationalAsymmetry.
-Require Import AlgorithmicSpecialization.
+Require Import M01_FoundationalAsymmetry.
+Require Import M02_AlgorithmicSpecialization.
 Require Import Coq.Reals.Reals.
 Open Scope R_scope.
 
@@ -65,12 +65,15 @@ Theorem ontological_orthogonality :
     exists a, aspect_of a (alg_modeled D) /\ ~ S a.
 Proof.
   intros omega D eps S Hclosed.
-  destruct (foundational_asymmetry (frame_as_model omega D eps))
-    as [a [Hin Hnot]].
-  unfold frame_as_model in Hin, Hnot. simpl in Hin, Hnot.
+  destruct (frame_asymmetry omega D eps) as [a [Hin Hnot]].
   exists a. split.
   - exact Hin.
-  - intros HSa. apply Hnot. apply Hclosed. exact HSa.
+  - intros HSa. apply Hnot.
+    unfold contains_aspect.
+    intros d Hman.
+    pose proof (Hclosed a HSa) as Hcontain.
+    unfold contains_aspect in Hcontain.
+    apply Hcontain. exact Hman.
 Qed.
 
 (* ------------------------------------------------------------------ *)

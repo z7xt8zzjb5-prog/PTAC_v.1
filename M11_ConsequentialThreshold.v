@@ -113,14 +113,21 @@ Parameter consequential_share : (R -> Prop) -> R.
 (* needs for the diagonalisation theorem. A V2 measure-theoretic      *)
 (* refactor would derive this axiom from a constructed measure on    *)
 (* the alpha-space; in V1 it is named as an operationalisation.       *)
+(* FIX 2026-06-13 (Befund H1): the solved regime must be guarded by      *)
+(* 1 < alpha. H_required alpha = 1/(alpha-1) is 0 at alpha=1 (Coq's       *)
+(* total-division convention 1/0 = 0) and negative for alpha < 1, so the *)
+(* divergent cliff (alpha <= 1) would otherwise satisfy H_required <= C   *)
+(* and be miscounted as SOLVED. alpha <= 1 is always failure (the model  *)
+(* lives on the open side of the cut, alpha > 1). The partition predicates *)
+(* below match failure_regime_share / solved_regime_share exactly.        *)
 Axiom failure_solved_partition :
   forall (omega : Model),
     consequential_share
       (fun alpha => is_human_relevant alpha /\
-                    pareto_regime alpha (shannon_capacity omega))
+                    (alpha <= 1 \/ pareto_regime alpha (shannon_capacity omega)))
     +
     consequential_share
-      (fun alpha => is_human_relevant alpha /\
+      (fun alpha => is_human_relevant alpha /\ 1 < alpha /\
                     H_required alpha <= shannon_capacity omega)
     = 1.
 
@@ -133,14 +140,15 @@ Axiom failure_solved_partition :
 (* a Model with capacity C cannot reliably infer. *)
 Definition failure_regime_share (C : R) : R :=
   consequential_share
-    (fun alpha => is_human_relevant alpha /\ pareto_regime alpha C).
+    (fun alpha => is_human_relevant alpha /\
+                  (alpha <= 1 \/ pareto_regime alpha C)).
 
 (* The consequential share of the solved regime for a given Model —   *)
 (* the share of human-relevant consequential weight on which the      *)
 (* Model achieves reliable inference. *)
 Definition solved_regime_share (omega : Model) : R :=
   consequential_share
-    (fun alpha => is_human_relevant alpha /\
+    (fun alpha => is_human_relevant alpha /\ 1 < alpha /\
                   H_required alpha <= shannon_capacity omega).
 
 (* AGI at threshold theta: the Model achieves reliable inference on   *)

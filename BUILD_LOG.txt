@@ -1,7 +1,7 @@
-PTAC v1.0 — Build verification log
+PTAC v1.1 — Build verification log
 ====================================
 
-Captured:           2026-05-15T02:52:48Z
+Captured:           2026-06-13T23:54:27Z
 Compiler:           The Coq Proof Assistant, version 8.18.0
 Working directory:  /Users/schlerethderag.de/COQ/PTAC
 Build command:      rm -f *.vo *.glob *.vos *.vok .*.aux && make
@@ -18,13 +18,13 @@ Static source inventory (grep over *.v)
 ---------------------------------------
   Axiom declarations:           11
   Parameter declarations:       23
-  Theorem/Lemma/Corollary/...:  140
+  Theorem/Lemma/Corollary/...:  141
   Admitted / Abort / admit.:    0
 
-The full build output below contains, in particular, the Print Assumptions
-output for every main theorem (issued from All.v at the end of the build).
-A reviewer can verify any theorem's actual axiom dependency by searching
-for the theorem name and reading the listed assumption set.
+v1.1 re-verification (M11 consequential-threshold fix, Befund H1). The
+Print Assumptions output below reflects the CORRECTED failure_solved_
+partition (alpha <= 1 now counted as failure, not solved). A reviewer
+can verify any theorem dependency by searching for its name below.
 
 --- BEGIN BUILD OUTPUT ---
 COQC M00_OntologicalManifold.v
@@ -758,10 +758,14 @@ failure_solved_partition
       (consequential_share
          (fun alpha : Rdefinitions.RbaseSymbolsImpl.R =>
           is_human_relevant alpha /\
-          pareto_regime alpha (shannon_capacity omega)))
+          (Rdefinitions.Rle alpha
+             (Rdefinitions.IZR (BinNums.Zpos BinNums.xH)) \/
+           pareto_regime alpha (shannon_capacity omega))))
       (consequential_share
          (fun alpha : Rdefinitions.RbaseSymbolsImpl.R =>
           is_human_relevant alpha /\
+          Rdefinitions.RbaseSymbolsImpl.Rlt
+            (Rdefinitions.IZR (BinNums.Zpos BinNums.xH)) alpha /\
           Rdefinitions.Rle (H_required alpha) (shannon_capacity omega))) =
     Rdefinitions.IZR (BinNums.Zpos BinNums.xH)
 consequential_share
@@ -789,10 +793,14 @@ failure_solved_partition
       (consequential_share
          (fun alpha : Rdefinitions.RbaseSymbolsImpl.R =>
           is_human_relevant alpha /\
-          pareto_regime alpha (shannon_capacity omega)))
+          (Rdefinitions.Rle alpha
+             (Rdefinitions.IZR (BinNums.Zpos BinNums.xH)) \/
+           pareto_regime alpha (shannon_capacity omega))))
       (consequential_share
          (fun alpha : Rdefinitions.RbaseSymbolsImpl.R =>
           is_human_relevant alpha /\
+          Rdefinitions.RbaseSymbolsImpl.Rlt
+            (Rdefinitions.IZR (BinNums.Zpos BinNums.xH)) alpha /\
           Rdefinitions.Rle (H_required alpha) (shannon_capacity omega))) =
     Rdefinitions.IZR (BinNums.Zpos BinNums.xH)
 consequential_share
@@ -820,10 +828,14 @@ failure_solved_partition
       (consequential_share
          (fun alpha : Rdefinitions.RbaseSymbolsImpl.R =>
           is_human_relevant alpha /\
-          pareto_regime alpha (shannon_capacity omega)))
+          (Rdefinitions.Rle alpha
+             (Rdefinitions.IZR (BinNums.Zpos BinNums.xH)) \/
+           pareto_regime alpha (shannon_capacity omega))))
       (consequential_share
          (fun alpha : Rdefinitions.RbaseSymbolsImpl.R =>
           is_human_relevant alpha /\
+          Rdefinitions.RbaseSymbolsImpl.Rlt
+            (Rdefinitions.IZR (BinNums.Zpos BinNums.xH)) alpha /\
           Rdefinitions.Rle (H_required alpha) (shannon_capacity omega))) =
     Rdefinitions.IZR (BinNums.Zpos BinNums.xH)
 consequential_share
@@ -1121,10 +1133,14 @@ failure_solved_partition
       (consequential_share
          (fun alpha : Rdefinitions.RbaseSymbolsImpl.R =>
           is_human_relevant alpha /\
-          pareto_regime alpha (shannon_capacity omega)))
+          (Rdefinitions.Rle alpha
+             (Rdefinitions.IZR (BinNums.Zpos BinNums.xH)) \/
+           pareto_regime alpha (shannon_capacity omega))))
       (consequential_share
          (fun alpha : Rdefinitions.RbaseSymbolsImpl.R =>
           is_human_relevant alpha /\
+          Rdefinitions.RbaseSymbolsImpl.Rlt
+            (Rdefinitions.IZR (BinNums.Zpos BinNums.xH)) alpha /\
           Rdefinitions.Rle (H_required alpha) (shannon_capacity omega))) =
     Rdefinitions.IZR (BinNums.Zpos BinNums.xH)
 consequential_share
@@ -1244,5 +1260,3 @@ FunctionalExtensionality.functional_extensionality_dep
 Description.constructive_definite_description
   : forall (A : Type) (P : A -> Prop), (exists ! x : A, P x) -> {x : A | P x}
 Classical_Prop.classic : forall P : Prop, P \/ ~ P
-
---- END BUILD OUTPUT ---
